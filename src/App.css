@@ -50,6 +50,11 @@ h1,h2,h3,h4 { font-weight: 600; }
 .opciones label { min-height:44px; display:inline-flex; align-items:center; gap:7px; cursor:pointer; }
 .opciones input { accent-color:var(--vero-plum); }
 .confirmation small { color:var(--vero-muted); font-size:.875rem; }
+.guardar-invitacion { text-align: center; padding: 12px 16px 0; }
+.guardar-invitacion__ayuda { max-width: 34ch; margin: 1rem auto 0; text-align: left; }
+.guardar-invitacion__ayuda ol { padding-inline-start: 1.5em; }
+.guardar-invitacion__ayuda li + li { margin-top: .45em; }
+.guardar-invitacion .button:focus-visible { outline: 3px solid var(--vero-focus); outline-offset: 4px; }
 .regresar { margin: 10px auto 32px; display:block; padding:10px; min-height:44px; border:0; background:none; text-decoration:underline; color:var(--vero-plum); }
 .estado { margin: 25vh auto; width:min(90%,540px); }
 @media(max-width:420px) {

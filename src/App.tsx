@@ -11,6 +11,8 @@ import Itinerary from './components/Itinerary'
 import Parents from './components/Parents'
 import Confirmation from './components/Confirmation'
 import Footer from './components/Footer'
+import SaveInvitation from './components/SaveInvitation'
+import useHomeScreen from './components/SaveInvitation/useHomeScreen'
 import Divider from './components/Divider'
 import Loading from './components/Loading'
 import NotFound from './components/NotFound'
@@ -19,15 +21,12 @@ import { evento, getGuest, invitadoDeMuestra } from './invitacion'
 import type { Guest } from './invitacion'
 import torre from './assets/images/torre.webp'
 import lago from './assets/images/faroles.webp'
-import melodia1 from './assets/audio/faroles-1.wav'
-import melodia2 from './assets/audio/faroles-2.wav'
-import melodia3 from './assets/audio/faroles-3.wav'
-import melodia4 from './assets/audio/faroles-4.wav'
+import cancionDeVero from './assets/audio/i-see-the-light.mp3'
 import './App.css'
 
-const melodias = [melodia1, melodia2, melodia3, melodia4]
 type Acceso = 'cargando' | 'listo' | 'invalido' | 'error'
 export default function App() {
+  const { installed, requestInstall } = useHomeScreen()
   const codigo = new URLSearchParams(window.location.search).get('guest')
   const [guest, setGuest] = useState<Guest | null>(() => codigo === null && !evento.soloConCodigo ? invitadoDeMuestra() : null)
   const [acceso, setAcceso] = useState<Acceso>(codigo === null ? (evento.soloConCodigo ? 'invalido' : 'listo') : 'cargando')
@@ -56,7 +55,7 @@ export default function App() {
   if (acceso === 'error') return <main className="estado"><h1>No pudimos cargar tu invitación</h1><button className="button" onClick={()=>{setAcceso('cargando');setIntento(i=>i+1)}}>Volver a intentar</button></main>
 
   const pista = Number(guest?.cancion || 1) - 1
-  const audio = evento.canciones[pista] || melodias[pista] || evento.canciones[0] || melodias[0]
+  const audio = evento.canciones[pista] || evento.canciones[0] || cancionDeVero
   const fecha = Number.isFinite(Date.parse(evento.fechaISO)) ? evento.fechaISO : ''
   function openInvitation() {
     setAbierta(true)
@@ -87,6 +86,7 @@ export default function App() {
         <Footer />
         <Confirmation guest={guest} />
         <Divider type="flower4" />
+        {!installed && <SaveInvitation requestInstall={requestInstall} />}
         <button className="regresar" onClick={()=>{
           audioRef.current?.pause(); setAbierta(false); setSobreVisible(true); window.scrollTo({top:0,behavior:'instant'})
           requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.envelope__play')?.focus())
