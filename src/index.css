@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "Allura";
+  src: url("./assets/Allura-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: "Montserrat";
   src: url("./assets/Montserrat-Variable.woff2") format("woff2");
   font-weight: 100 900;
@@ -23,6 +29,7 @@
   --vero-error: #8C314A;
   --vero-error-bg: #FCEFF1;
   --vero-font-title: "Cormorant Upright", Georgia, serif;
+  --vero-font-name: "Allura", cursive;
   --vero-font-body: "Montserrat", sans-serif;
   --vero-type-name: clamp(3.5rem, 13vw, 5rem);
   --vero-type-title: 2rem;

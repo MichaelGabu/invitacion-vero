@@ -69,7 +69,7 @@ export default function App() {
     <audio ref={audioRef} src={audio} preload="none" />
     {sobreVisible && <Envelope guestName={guest?.nombre || 'Ti'} guestSeats={guest?.asientos} open={abierta} onOpen={openInvitation} />}
     {abierta && <div className="invitation invitation--open" ref={cartaRef} tabIndex={-1}>
-      <Head title="Mis quince años" />
+      <Head />
       <main>
         <DateSection date={fecha} />
         <Divider />

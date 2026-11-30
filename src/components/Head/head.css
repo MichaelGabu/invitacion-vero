@@ -1,5 +1,6 @@
 .head {
   isolation: isolate;
+  container-type: inline-size;
   overflow: hidden;
   display: grid;
   align-items: end;
@@ -27,32 +28,8 @@
 .head__caption {
   position: relative;
   padding: 3rem 1rem max(3.5dvh, env(safe-area-inset-bottom), 1rem);
-  background: linear-gradient(transparent, #21102eaf 48%, #20112ed9);
+  background: linear-gradient(transparent, #21102ec9 40%, #20112ee8);
   color: var(--vero-parchment);
-}
-.head__title {
-  margin: 0;
-  font: 600 clamp(1.5rem, 3.8dvh, 2rem)/1.1 var(--vero-font-title);
-  color: inherit;
-  text-shadow: 0 2px 6px #241333;
-}
-.head__name {
-  display: block;
-  font-size: clamp(3.4rem, 11dvh, 6.5rem);
-  line-height: .95;
-  letter-spacing: -.055em;
-  color: #ffedb8;
-}
-.head__divider {
-  --primary-color: #f7d389;
-  --secondary-color: #f4cf85;
-  margin-top: .5rem;
-}
-.head__divider svg {
-  display: block;
-  width: clamp(4rem, 10dvh, 5.75rem);
-  height: auto;
-  margin: auto;
 }
 .head__date-link {
   display: grid;

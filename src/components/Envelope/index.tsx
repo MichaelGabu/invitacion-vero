@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { evento } from '../../invitacion'
+import CoverTitle from '../CoverTitle'
 import portada from '../../assets/images/portada.webp'
 import videoPortada from '../../assets/video/portada.mp4'
 import './envelope.css'
@@ -56,8 +57,7 @@ export default function Envelope({ guestName, guestSeats, open, onOpen }: Envelo
       {estado !== 'reproduciendo' && !open && <div ref={overlayRef} inert={estado === 'saliendo'}
         className={estado === 'saliendo' ? 'envelope__overlay envelope__overlay--leaving' : 'envelope__overlay'}>
         <header className="envelope__heading">
-          <p className="envelope__kicker">Mis quince años</p>
-          <h1>{evento.nombre}</h1>
+          <CoverTitle />
           {evento.fecha && <p className="envelope__date">{evento.fecha}</p>}
         </header>
         <div className="envelope__recipient">

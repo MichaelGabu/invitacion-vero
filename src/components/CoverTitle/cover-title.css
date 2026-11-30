@@ -1,0 +1,35 @@
+.cover-title {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: #ffedbd;
+  text-align: center;
+  text-shadow: 0 2px 10px #261432;
+}
+.cover-title__intro {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  font: 600 .72rem/1.4 var(--vero-font-body);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.cover-title__intro::before,
+.cover-title__intro::after {
+  content: '';
+  width: 2.4em;
+  height: 1px;
+  background: currentColor;
+  opacity: .65;
+}
+.cover-title__occasion {
+  margin-top: .06em;
+  font: 600 clamp(2.5rem, min(14cqi, 9dvh), 5.25rem)/1.05 var(--vero-font-title);
+}
+.cover-title__signature {
+  max-width: 100%;
+  margin-bottom: .08em;
+  font: 400 clamp(3.2rem, min(19cqi, 12dvh), 7rem)/1 var(--vero-font-name);
+  overflow-wrap: anywhere;
+  color: var(--vero-parchment);
+}

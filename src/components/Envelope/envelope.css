@@ -74,16 +74,18 @@
   .envelope__overlay--leaving .envelope__recipient { transform: translateY(8px); }
   .envelope__video { transition: opacity .16s ease-out; }
 }
-.envelope__overlay h1, .envelope__overlay h2 {
+.envelope__overlay h2 {
   margin: 0;
   font-family: var(--vero-font-title);
   line-height: 1.05;
   color: #fff0c8;
 }
 
-.envelope__heading h1 { font-size: clamp(3rem, 19cqw, 6rem); }
 .envelope__kicker { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; }
-.envelope__date { font: 600 clamp(1rem, 5cqw, 1.5rem)/1.3 var(--vero-font-title); }
+.envelope__heading .envelope__date {
+  margin-top: .6rem;
+  font: 500 clamp(.8rem, 3cqi, 1rem)/1.4 var(--vero-font-body);
+}
 .envelope__recipient h2 { font-size: clamp(1.5rem, 7cqw, 2.4rem); overflow-wrap: anywhere; }
 .envelope__recipient p { line-height: 1.35; }
 .envelope__play {
@@ -107,6 +109,5 @@
       max(3dvh, env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-left));
   }
 
-  .envelope__heading h1 { font-size: clamp(2rem, min(19cqw, 12dvh), 6rem); }
   .envelope__recipient h2 { font-size: clamp(1.5rem, min(7cqw, 8dvh), 2.4rem); }
 }
