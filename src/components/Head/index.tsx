@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import Icon from '../Icons'
 import { evento } from '../../invitacion'
 import fondo from '../../assets/images/rapunzel/01-fondo.webp'
 import flores from '../../assets/images/rapunzel/01b-terreno-y-flores.webp'
@@ -93,10 +94,7 @@ export default function Head({ title }: { title: string }) {
           </svg>
         </div>
         <a className="head__date-link" href="#fecha" aria-label="Ver la fecha de la celebración">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 4v15m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="2"
-              strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Icon name="arrow-down" />
         </a>
       </div>
     </header>

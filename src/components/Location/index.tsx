@@ -41,7 +41,7 @@ const Location = () => {
                     <p className="location__address">{[evento.direccion, evento.hora || evento.fechaISO.match(/T(\d{2}:\d{2})/)?.[1]].filter(Boolean).join(' · ')}</p>
                 </div>
                 <div className="location__actions">
-                    {url && <Button label="Ver ubicación" icon="tabler:map-pin-heart" onClick={() => openLocation()} />}
+                    {url && <Button label="Ver ubicación" icon="map-pin" onClick={() => openLocation()} />}
                 </div>
             </div>
         </section>

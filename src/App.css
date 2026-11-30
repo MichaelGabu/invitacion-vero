@@ -40,7 +40,7 @@ h1,h2,h3,h4 { font-weight: 600; }
 .location__bg:after { opacity: .15; }
 .location__container { z-index:1; }
 .location__address:empty, .itinerary__item-time:empty { display:none; }
-.itinerary__ornament-top,.sol { color: #9b7234; font: 2.5rem Georgia,serif; }
+.sol { color: #9b7234; justify-self: center; }
 .confirmation form { width:min(100%,380px); margin: 1.25rem auto 0; display:grid; gap: 14px; text-align:left; }
 .confirmation label, legend { font-weight: 600; font-size: .94rem; }
 .confirmation form > label { display:grid; gap:6px; }
@@ -153,8 +153,7 @@ body::before {
 .itinerary__item::after { left:22px; }
 .itinerary__item .itinerary__item-icon,.itinerary__item:nth-child(odd) .itinerary__item-icon { order:0; grid-column:1; grid-row:1; justify-self:center; z-index:1; }
 .itinerary__item-icon-wrapper { width:42px; aspect-ratio:1; border:1px solid #c8ad82; border-radius:50%; background:#fff9ed; box-shadow:0 2px 5px #321b3520; }
-.itinerary__item-icon-icon { width:25px; height:25px; }
-.itinerary__item-icon-shadow,.itinerary__item-separator { display:none; }
+.itinerary__item-icon-icon { color:var(--vero-plum); }
 .itinerary__item .itinerary__item-content,.itinerary__item:nth-child(odd) .itinerary__item-content { position:relative; z-index:1; order:1; grid-area:1/2; text-align:left; gap:3px; place-items:start; }
 .itinerary__item-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px; }
 .itinerary__item-title { font-size:1.6rem; }

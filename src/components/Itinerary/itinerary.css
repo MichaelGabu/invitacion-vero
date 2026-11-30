@@ -110,15 +110,6 @@
   width: min(100%, 127px);
   min-width: 0;
 }
-.itinerary__item-separator {
-  width: 12px;
-  height: auto;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  z-index: 1;
-}
 .itinerary__item-icon {
   position: relative;
   display: flex;
@@ -131,14 +122,6 @@
   justify-content: center;
   width: 3.5rem;
   aspect-ratio: 1/1;
-}
-.itinerary__item-icon-shadow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  z-index: 0;
-  opacity: 0.5;
 }
 .itinerary__item-icon-icon {
   position: relative;

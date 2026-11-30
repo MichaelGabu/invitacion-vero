@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { evento } from '../../invitacion'
 import portada from '../../assets/images/portada.webp'
 import videoPortada from '../../assets/video/portada.mp4'
@@ -13,7 +13,23 @@ interface EnvelopeProps {
 
 export default function Envelope({ guestName, guestSeats, open, onOpen }: EnvelopeProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [estado, setEstado] = useState<'listo' | 'reproduciendo' | 'error'>('listo')
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const [estado, setEstado] = useState<'listo' | 'saliendo' | 'reproduciendo' | 'error'>('listo')
+  const [videoVisible, setVideoVisible] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    const overlay = overlayRef.current
+    if (estado !== 'saliendo' || !video || !overlay) return
+    let activo = true
+    const salida = overlay.getAnimations().map(animacion => animacion.finished)
+    void Promise.allSettled(salida).then(() => {
+      if (!activo || video.error) return
+      setEstado('reproduciendo')
+      void video.play().then(() => setVideoVisible(true)).catch(() => setEstado('error'))
+    })
+    return () => { activo = false }
+  }, [estado])
 
   function reproducir() {
     if (estado === 'error') {
@@ -21,20 +37,24 @@ export default function Envelope({ guestName, guestSeats, open, onOpen }: Envelo
       return
     }
     const video = videoRef.current
-    if (!video || estado === 'reproduciendo') return
-    setEstado('reproduciendo')
-    void video.play().catch(() => setEstado('error'))
+    if (!video || estado !== 'listo') return
+    // Autoriza el audio con el toque en iOS y mantiene el video detenido durante la salida.
+    void video.play().catch(() => { /* La reproducción definitiva gestiona los errores. */ })
+    video.pause()
+    setEstado('saliendo')
   }
 
   return (
     <main className={open ? 'envelope envelope--open' : 'envelope'} inert={open} aria-hidden={open}>
-      <video className="envelope__video" ref={videoRef} poster={portada} src={videoPortada}
+      <img className="envelope__still" src={portada} alt="" />
+      <video className={videoVisible ? 'envelope__video envelope__video--visible' : 'envelope__video'} ref={videoRef} src={videoPortada}
         playsInline preload="metadata" aria-hidden="true"
         onEnded={onOpen} onError={() => setEstado('error')}
         onPause={() => {
-          if (!videoRef.current?.ended) setEstado(estado => estado === 'reproduciendo' ? 'listo' : estado)
+          if (videoRef.current?.paused && !videoRef.current.ended) setEstado(estado => estado === 'reproduciendo' ? 'listo' : estado)
         }} />
-      {estado !== 'reproduciendo' && !open && <div className="envelope__overlay">
+      {estado !== 'reproduciendo' && !open && <div ref={overlayRef} inert={estado === 'saliendo'}
+        className={estado === 'saliendo' ? 'envelope__overlay envelope__overlay--leaving' : 'envelope__overlay'}>
         <header className="envelope__heading">
           <p className="envelope__kicker">Mis quince años</p>
           <h1>{evento.nombre}</h1>

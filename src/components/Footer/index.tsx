@@ -1,5 +1,5 @@
 import './footer.css';
-import { IconEnvelope } from '../Icons';
+import Icon from '../Icons'
 import Texture from '../../assets/images/stain-dress-code.webp';
 
 const Footer = () => {
@@ -10,7 +10,7 @@ const Footer = () => {
                     <img src={ Texture } alt="" loading="lazy" className="footer__rainenvelopes-texture" />
 
                     <div className="footer__rainenvelopes-icon">
-                        <IconEnvelope className="footer__rainenvelopes-icon-icon" />
+                        <Icon name="envelope-simple-open" className="footer__rainenvelopes-icon-icon" />
                     </div>
                     
                     <span className="footer__rainenvelopes-text">Lluvia de sobres</span>

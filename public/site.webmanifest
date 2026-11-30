@@ -1,0 +1,14 @@
+{
+  "name": "Vero · Mis quince años",
+  "short_name": "Vero 15 años",
+  "lang": "es-CO",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#fff8ed",
+  "background_color": "#fff8ed",
+  "icons": [
+    { "src": "./icons/farol-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/farol-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/farol-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,7 +1,7 @@
 import { evento } from '../../invitacion'
 import { useEffect, useRef } from "react";
 import { createScope, utils, animate, onScroll, type Scope, stagger } from '../../lib/anime.esm.min.js';
-import { IconDress, IconTie } from '../Icons';
+import Icon from '../Icons'
 import './dresscode.css';
 import stain from '../../assets/images/stain-dress-code.webp';
 
@@ -82,7 +82,7 @@ const DressCode = () => {
                     <div className="dresscode__item">
                         <div className="dresscode__icon">
                             <img src={stain} alt="" className="dresscode__icon-stain" />
-                            <IconDress />
+                            <Icon name="dress" size={48} />
                         </div>
                         <h4 className="dresscode__subtitle">Vestido</h4>
                         <p className="dresscode__text">
@@ -93,7 +93,7 @@ const DressCode = () => {
                     <div className="dresscode__item">
                         <div className="dresscode__icon">
                             <img src={stain} alt="" className="dresscode__icon-stain" />
-                            <IconTie />
+                            <Icon name="shirt-folded" size={48} />
                         </div>
                         <h4 className="dresscode__subtitle">Traje</h4>
                         <p className="dresscode__text">

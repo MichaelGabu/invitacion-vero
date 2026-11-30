@@ -49,10 +49,8 @@
   letter-spacing: 1px;
   z-index: 1;
 }
-.button iconify-icon {
-  font-size: 1.5em;
-  flex: 0 0 1.5rem;
-  aspect-ratio: 1/1;
+.button svg {
+  flex-shrink: 0;
   position: relative;
   z-index: 1;
 }

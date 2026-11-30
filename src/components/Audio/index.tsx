@@ -22,7 +22,7 @@ export default function Audio({ audioRef }: {audioRef: RefObject<HTMLAudioElemen
     else audio.pause()
   }
   return <section className="section audio"><div className="section__container audio__container">
-    <Button label={playing ? 'Pausar música' : 'Escuchar música'} onClick={toggle} type="outlined" />
+    <Button icon={playing ? 'pause' : 'play'} label={playing ? 'Pausar música' : 'Escuchar música'} onClick={toggle} type="outlined" />
     {error && <p role="status">No se pudo reproducir la música.</p>}
   </div></section>
 }
