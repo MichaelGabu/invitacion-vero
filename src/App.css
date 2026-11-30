@@ -5,7 +5,9 @@
   --white-color: var(--vero-parchment); --body-font-family: var(--vero-font-body);
   --heading-font-family: var(--vero-font-title); --cursive-font-family: var(--vero-font-title);
 }
-html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 body { background: #e7dbea; }
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;

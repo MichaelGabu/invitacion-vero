@@ -105,9 +105,9 @@ const DateComponent: React.FC<DateProps> = ({ date }) => {
         return () => scope.current?.revert();
     }, []);
     
-    if (!date) return <section className="section date" ref={root}><div className="section__container date__container"><h2>La fecha</h2><p>{evento.fecha || 'Te la compartiré muy pronto.'}</p></div></section>;
+    if (!date) return <section id="fecha" className="section date" ref={root} tabIndex={-1} aria-label="Fecha de la celebración"><div className="section__container date__container"><h2>La fecha</h2><p>{evento.fecha || 'Te la compartiré muy pronto.'}</p></div></section>;
     return (
-        <section className="section date" ref={root}>
+        <section id="fecha" className="section date" ref={root} tabIndex={-1} aria-label="Fecha de la celebración">
             <div className="section__container date__container">
                 <div className="date__row">
                     {dateBox(before_yesterday, 'date__box--before-yesterday', false)}

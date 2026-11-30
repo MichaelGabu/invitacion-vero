@@ -54,6 +54,29 @@
   height: auto;
   margin: auto;
 }
+.head__date-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: clamp(1.5rem, 4dvh, 2.5rem) auto 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #ffedb8;
+  background: var(--vero-night);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .head__caption { animation: head-caption-reveal .85s .45s var(--vero-ease) both; }
+  .head__date-link svg { animation: head-arrow-nudge 1.5s 1.3s ease-in-out 3; }
+}
+@keyframes head-caption-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes head-arrow-nudge {
+  0%, 70%, 100% { transform: translateY(0); }
+  35% { transform: translateY(4px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .head__scene img { transform: none; }
 }
