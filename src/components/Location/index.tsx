@@ -38,7 +38,7 @@ const Location = () => {
                 <div className="location__content">
                     <h3 className="location__title">La celebración</h3>
                     <h4 className="location__subtitle">{evento.lugar || 'Lugar por confirmar'}</h4>
-                    <p className="location__address">{[evento.direccion, evento.hora || evento.fechaISO.match(/T(\d{2}:\d{2})/)?.[1]].filter(Boolean).join(' · ')}</p>
+                    <p className="location__address">{evento.direccion}</p>
                 </div>
                 <div className="location__actions">
                     {url && <Button label="Ver ubicación" icon="map-pin" onClick={() => openLocation()} />}
