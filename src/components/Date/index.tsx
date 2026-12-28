@@ -124,6 +124,7 @@ const DateComponent: React.FC<DateProps> = ({ date }) => {
                         <span>{d.getFullYear()}</span>
                     </div>
                 </div>
+                {evento.hora && <p className="date__time"><span className="date__time-label">Hora</span><time dateTime={date}>{evento.hora}</time></p>}
             </div>
         </section>
     );
