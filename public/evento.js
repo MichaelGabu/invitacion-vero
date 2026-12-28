@@ -11,7 +11,7 @@ window.invitacionVero = {
   oracion: "Con inmensa gratitud a Dios por el maravilloso milagro de su vida, por cuidar cada uno de sus pasos y concedernos la dicha de verla llegar a sus 15 años, queremos abrir las puertas de nuestro corazón para compartir con ustedes este momento tan esperado y lleno de ilusión. Cada persona invitada hoy ha sido muy importante en su historia, ha dejado una huella especial en su camino y ocupa un lugar invaluable en su vida. Por ello, nos encantaría contar con su valiosa presencia para celebrar juntos una noche mágica, repleta de amor, alegría y recuerdos que quedarán grabados como inolvidables para todos. ¡Los esperamos!",
   familia: "Juan Jaramillo y Julieth Cortes",
   vestuario: "Formal de noche",
-  ellas: "Vestido largo o midi. El lavanda está reservado para Vero.",
+  ellas: "Vestido largo o midi. Los colores dorado, lila y rosado están reservados para Vero.",
   ellos: "Traje oscuro con camisa clara.",
   fechaLimite: "13 de febrero de 2027",
   itinerario: [
