@@ -87,12 +87,18 @@ body::before {
 .date__month,.date__year { font:600 2.15rem/1 var(--vero-font-title); }
 .date__year { font-size:1.6rem; color:#765872; }
 .date__year::before,.date__year::after { display:none; }
-.date__row { justify-content:space-evenly; gap:3px; }
-.date__box { flex:0 1 3.5rem; padding:7px 0 9px; border-radius:30px 30px 3px 3px; }
+.date__row { justify-content:center; gap:clamp(3px,1vw,7px); }
+.date__box { flex:1 1 0; width:auto; min-width:0; padding:7px 0 9px; border-radius:30px 30px 3px 3px; }
 .date__box-day { font:600 .76rem/1.5 var(--vero-font-body); }
 .date__box-date { font:600 2.2rem/1.1 var(--vero-font-title); }
-.date__box--before-yesterday > div,.date__box--after-tomorrow > div,.date__box--yesterday > div,.date__box--tomorrow > div { filter:none; opacity:1; color:var(--vero-muted); }
-.date__box--d { background:linear-gradient(150deg,#644484,#392152); color:var(--vero-parchment); box-shadow:inset 0 0 0 1px #7a548e,0 3px 7px #3c21442c; }
+.date__box--before-yesterday > div,.date__box--after-tomorrow > div { filter:blur(1.4px); opacity:.23; color:var(--vero-muted); }
+.date__box--yesterday > div,.date__box--tomorrow > div { filter:blur(.6px); opacity:.52; color:var(--vero-muted); }
+.date__box--d { flex:1.45 1 0; padding:10px 0 13px; background:linear-gradient(150deg,#644484,#392152); color:var(--vero-parchment); box-shadow:inset 0 0 0 1px #b69869,0 5px 12px #3c214448; }
+.date__box--d .date__box-date { font-size:clamp(2.6rem,10vw,3.25rem); line-height:1; }
+.date__box--d .date__box-day { font-size:.85rem; }
+.date__time { display:flex; justify-content:center; align-items:baseline; gap:.55rem; margin:0; color:var(--vero-plum); }
+.date__time-label { font:600 .72rem/1.4 var(--vero-font-body); letter-spacing:.13em; text-transform:uppercase; color:var(--vero-muted); }
+.date__time time { font:600 1.7rem/1.1 var(--vero-font-title); }
 .date__box-date-highlight { display:none; }
 .prayer { padding-top:16px; padding-bottom:22px; }
 .prayer__text { margin:auto; max-width:30ch; font-size:1.65rem; line-height:1.35; }
