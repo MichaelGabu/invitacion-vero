@@ -1,13 +1,13 @@
-// La ubicación y el programa incluyen datos de muestra editables.
+// El programa incluye datos de muestra editables.
 window.invitacionVero = {
   nombre: "Veronica",
   fechaISO: "2027-02-27T19:00:00-05:00",
   fecha: "Sábado 27 de febrero de 2027",
   hora: "7:00 p. m.",
-  lugar: "Hacienda Luz de Luna",
-  direccion: "Camino de las Glicinas, km 4 · Subachoque, Cundinamarca",
-  // El lugar es ficticio. El mapa de muestra abre el municipio.
-  mapa: "https://www.google.com/maps/search/?api=1&query=Subachoque%2C+Cundinamarca%2C+Colombia",
+  lugar: "Salón Social Villas del Rosario",
+  direccion: "Transversal 38A # 29B-61 Sur · Bogotá",
+  // Ubicación de la celebración.
+  mapa: "https://www.google.com/maps/place/Sal%C3%B3n+Comunal+Villa+Del+Rosario/@4.5976113,-74.1191489,20z/data=!4m10!1m2!2m1!1sSal%C3%B3n+social+villas+del+rosario!3m6!1s0x8e3f992df9d2aacf:0x95d117d3e2369a62!8m2!3d4.5977323!4d-74.1187692!15sCiBTYWzDs24gc29jaWFsIHZpbGxhcyBkZWwgcm9zYXJpb1oiIiBzYWzDs24gc29jaWFsIHZpbGxhcyBkZWwgcm9zYXJpb5IBC2V2ZW50X3ZlbnVlmgEjQ2haRFNVaE5NRzluUzBWSlEwRm5TVU5HWDJZeU1FTlJFQUXgAQD6AQQIABBE!16s%2Fg%2F1wf22xhh?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
   oracion: "Con inmensa gratitud a Dios por el maravilloso milagro de su vida, por cuidar cada uno de sus pasos y concedernos la dicha de verla llegar a sus 15 años, queremos abrir las puertas de nuestro corazón para compartir con ustedes este momento tan esperado y lleno de ilusión. Cada persona invitada hoy ha sido muy importante en su historia, ha dejado una huella especial en su camino y ocupa un lugar invaluable en su vida. Por ello, nos encantaría contar con su valiosa presencia para celebrar juntos una noche mágica, repleta de amor, alegría y recuerdos que quedarán grabados como inolvidables para todos. ¡Los esperamos!",
   familia: "Juan Jaramillo y Julieth Cortes",
   vestuario: "Formal de noche",
