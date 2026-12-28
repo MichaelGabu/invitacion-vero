@@ -8,7 +8,7 @@ window.invitacionVero = {
   direccion: "Camino de las Glicinas, km 4 · Subachoque, Cundinamarca",
   // El lugar es ficticio. El mapa de muestra abre el municipio.
   mapa: "https://www.google.com/maps/search/?api=1&query=Subachoque%2C+Cundinamarca%2C+Colombia",
-  oracion: "Gracias, Dios, por estos quince años y por las manos que me han acompañado hasta aquí. Que nunca me falte la ilusión de descubrir lo que hay más allá de mi ventana.",
+  oracion: "Con inmensa gratitud a Dios por el maravilloso milagro de su vida, por cuidar cada uno de sus pasos y concedernos la dicha de verla llegar a sus 15 años, queremos abrir las puertas de nuestro corazón para compartir con ustedes este momento tan esperado y lleno de ilusión. Cada persona invitada hoy ha sido muy importante en su historia, ha dejado una huella especial en su camino y ocupa un lugar invaluable en su vida. Por ello, nos encantaría contar con su valiosa presencia para celebrar juntos una noche mágica, repleta de amor, alegría y recuerdos que quedarán grabados como inolvidables para todos. ¡Los esperamos!",
   familia: "Juan Jaramillo y Julieth Cortes",
   vestuario: "Formal de noche",
   ellas: "Vestido largo o midi. El lavanda está reservado para Vero.",
