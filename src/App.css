@@ -185,12 +185,11 @@ body::before {
   .itinerary__item, .itinerary__item:nth-child(odd) { gap:10px; }
 }
 
-/* Guirnaldas de glicinas: el color y el trazo dorado unen las secciones. */
+/* Ocho ramos únicos de acuarela, con siluetas y especies distintas. */
 .invitation main { isolation: isolate; }
 .divider[class*="flower"] {
   height: clamp(114px, 30vw, 170px);
-  padding: 0;
-  overflow: visible;
+  padding: 0; overflow: visible;
 }
 .divider[class*="flower"] .divider__container {
   width: 100%; height: 100%; position: relative;
@@ -202,19 +201,48 @@ body::before {
 .divider[class*="flower"] .divider__container img { display: none; }
 .divider[class*="flower"] .divider__container::before,
 .divider[class*="flower"] .divider__container::after {
-  content: ''; position: absolute; width: 49%; height: 112%; top: -6%;
-  pointer-events: none;
-  background: url('./assets/glicinas.webp') center / contain no-repeat;
-  filter: drop-shadow(0 4px 3px #4a2a5920);
+  content: ''; position: absolute; pointer-events: none;
+  width: 49%; height: 112%; top: -6%;
+  background-position: center; background-size: contain; background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 3px #4a2a591a);
 }
-.divider[class*="flower"] .divider__container::before { left: -1%; transform: scaleX(-1) rotate(-9deg); }
-.divider[class*="flower"] .divider__container::after { right: -1%; transform: rotate(-9deg); }
-.divider--flower2 .divider__container::before { transform: scaleX(-1) rotate(10deg); }
-.divider--flower2 .divider__container::after { transform: rotate(10deg); }
-.divider--flower4 .divider__container::before { transform: scaleX(-1) rotate(-18deg); }
-.divider--flower4 .divider__container::after { transform: rotate(-18deg); }
-.photo__flowers { width: clamp(138px, 49%, 250px); right: -12%; bottom: -13%; z-index: 1; }
-.photo:nth-of-type(even) .photo__flowers { left: -12%; right: auto; transform: scaleX(-1) rotate(8deg); }
+.divider[class*="flower"] .divider__container::before { left: -1%; }
+.divider[class*="flower"] .divider__container::after { right: -1%; }
+/* Familia: arco de glicinas y rosas con detalles de oro. */
+.divider--flower .divider__container::before {
+  background-image:url('./assets/ramo-glicina-arco.webp'); width:48%; height:118%; top:-10%; transform:rotate(-6deg);
+}
+.divider--flower .divider__container::after {
+  background-image:url('./assets/ramo-rosas-doradas.webp'); width:42%; height:96%; top:10%; transform:rotate(5deg);
+}
+/* Lugar: flores silvestres aéreas y peonías rosadas abundantes. */
+.divider--flower2 .divider__container::before {
+  background-image:url('./assets/ramo-lavanda-silvestre.webp'); width:37%; height:124%; top:-14%; transform:rotate(20deg);
+}
+.divider--flower2 .divider__container::after {
+  background-image:url('./assets/ramo-peonias.webp'); width:45%; height:112%; top:-2%; transform:rotate(-8deg);
+}
+/* Despedida: hortensias en media luna y glicinas en cascada. */
+.divider--flower4 .divider__container::before {
+  background-image:url('./assets/ramo-hortensias.webp'); width:46%; height:100%; top:12%; transform:rotate(-7deg);
+}
+.divider--flower4 .divider__container::after {
+  background-image:url('./assets/ramo-glicina-cascada.webp'); width:40%; height:130%; top:-18%; transform:scaleX(-1) rotate(-12deg);
+}
+/* Las dos ilustraciones también tienen un arreglo de esquina propio. */
+.photo__flowers { display:none; }
+.photo__container { position:relative; }
+.photo__container::after {
+  content:''; position:absolute; pointer-events:none; z-index:1;
+  width:clamp(126px, 43%, 230px); aspect-ratio:1.32;
+  right:-11%; bottom:-12%; transform:rotate(-5deg);
+  background:url('./assets/ramo-rosas-antiguas.webp') center / contain no-repeat;
+  filter:drop-shadow(0 3px 3px #4a2a5920);
+}
+.photo ~ .photo .photo__container::after {
+  right:auto; left:-11%; bottom:-14%; width:clamp(130px, 46%, 240px); aspect-ratio:1.24;
+  transform:rotate(6deg); background-image:url('./assets/ramo-guisantes-dulces.webp');
+}
 .photo { padding-bottom: clamp(48px, 12vw, 72px); }
 /* Faroles de papel a distintas profundidades, sin interceptar los controles. */
 .invitation main > .lantern-field { position:absolute; inset:0; width:100%; overflow:hidden; z-index:3; pointer-events:none; }
