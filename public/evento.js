@@ -1,9 +1,9 @@
 // La ubicación y el programa incluyen datos de muestra editables.
 window.invitacionVero = {
   nombre: "Veronica",
-  fechaISO: "2027-02-27T17:00:00-05:00",
+  fechaISO: "2027-02-27T19:00:00-05:00",
   fecha: "Sábado 27 de febrero de 2027",
-  hora: "5:00 p. m.",
+  hora: "7:00 p. m.",
   lugar: "Hacienda Luz de Luna",
   direccion: "Camino de las Glicinas, km 4 · Subachoque, Cundinamarca",
   // El lugar es ficticio. El mapa de muestra abre el municipio.
