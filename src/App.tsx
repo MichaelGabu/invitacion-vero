@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type CSSProperties } from 'react'
 import Envelope from './components/Envelope'
 import Head from './components/Head'
 import DateSection from './components/Date'
@@ -25,6 +25,57 @@ import cancionDeVero from './assets/audio/i-see-the-light.mp3'
 import './App.css'
 
 const mostrarItinerario = false
+
+// Distribución asimétrica: unas luces están cerca y otras al fondo.
+const farolesCarta = [
+  [4, 46, .22], [9, 32, .11], [18, 37, .15], [24, 57, .27],
+  [33, 52, .24], [40, 30, .10], [50, 35, .13], [57, 55, .26],
+  [65, 48, .21], [73, 31, .11], [84, 54, .25], [93, 40, .16],
+]
+
+function LanternField() {
+  const layer = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const element = layer.current
+    if (!element) return
+    const lights = Array.from(element.querySelectorAll<HTMLElement>('.lantern-field__light'))
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    const update = () => {
+      frame = 0
+      if (motion.matches) {
+        lights.forEach(light => light.style.removeProperty('--lantern-shift'))
+        return
+      }
+      const top = element.getBoundingClientRect().top
+      const center = window.innerHeight / 2
+      // Solo leen geometría las luces; el desplazamiento no cambia el flujo.
+      const shifts = lights.map((light, index) => {
+        const y = top + light.offsetTop + light.offsetHeight / 2 - center
+        return Math.max(-95, Math.min(95, -y * farolesCarta[index][2]))
+      })
+      lights.forEach((light, index) => light.style.setProperty('--lantern-shift', shifts[index].toFixed(1) + 'px'))
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    const observer = new ResizeObserver(schedule)
+    observer.observe(element)
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    motion.addEventListener('change', schedule)
+    schedule()
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      motion.removeEventListener('change', schedule)
+    }
+  }, [])
+  return <div className="lantern-field" ref={layer} aria-hidden="true">
+    {farolesCarta.map(([top, width], index) => <span key={index} className="lantern-field__light"
+      style={{ '--top': top + '%', '--lantern-width': width + 'px' } as CSSProperties} />)}
+  </div>
+}
 
 type Acceso = 'cargando' | 'listo' | 'invalido' | 'error'
 export default function App() {
@@ -72,6 +123,7 @@ export default function App() {
     {abierta && <div className="invitation invitation--open" ref={cartaRef} tabIndex={-1}>
       <Head />
       <main>
+        <LanternField />
         <DateSection date={fecha} />
         <Divider />
         <Prayer prayer={evento.oracion} />
