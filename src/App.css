@@ -184,3 +184,64 @@ body::before {
   .timer__countdown { gap:3px; }
   .itinerary__item, .itinerary__item:nth-child(odd) { gap:10px; }
 }
+
+/* Guirnaldas de glicinas: el color y el trazo dorado unen las secciones. */
+.invitation main { isolation: isolate; }
+.divider[class*="flower"] {
+  height: clamp(114px, 30vw, 170px);
+  padding: 0;
+  overflow: visible;
+}
+.divider[class*="flower"] .divider__container {
+  width: 100%; height: 100%; position: relative;
+  opacity: 1 !important; transform: none !important; scale: 1 !important;
+  background:
+    radial-gradient(circle, #be9859 0 3px, #f7e8b6 3.5px 6px, transparent 7px) center / 16px 16px no-repeat,
+    linear-gradient(90deg, transparent, #bb9a64 31%, #e2bf76 50%, #bb9a64 69%, transparent) center / 78% 1px no-repeat;
+}
+.divider[class*="flower"] .divider__container img { display: none; }
+.divider[class*="flower"] .divider__container::before,
+.divider[class*="flower"] .divider__container::after {
+  content: ''; position: absolute; width: 49%; height: 112%; top: -6%;
+  pointer-events: none;
+  background: url('./assets/glicinas.webp') center / contain no-repeat;
+  filter: drop-shadow(0 4px 3px #4a2a5920);
+}
+.divider[class*="flower"] .divider__container::before { left: -1%; transform: scaleX(-1) rotate(-9deg); }
+.divider[class*="flower"] .divider__container::after { right: -1%; transform: rotate(-9deg); }
+.divider--flower2 .divider__container::before { transform: scaleX(-1) rotate(10deg); }
+.divider--flower2 .divider__container::after { transform: rotate(10deg); }
+.divider--flower4 .divider__container::before { transform: scaleX(-1) rotate(-18deg); }
+.divider--flower4 .divider__container::after { transform: rotate(-18deg); }
+.photo__flowers { width: clamp(138px, 49%, 250px); right: -12%; bottom: -13%; z-index: 1; }
+.photo:nth-of-type(even) .photo__flowers { left: -12%; right: auto; transform: scaleX(-1) rotate(8deg); }
+.photo { padding-bottom: clamp(48px, 12vw, 72px); }
+/* Faroles de papel a distintas profundidades, sin interceptar los controles. */
+.invitation main > .lantern-field { position:absolute; inset:0; width:100%; overflow:hidden; z-index:3; pointer-events:none; }
+.lantern-field__light {
+  position:absolute; display:block; top:var(--top); width: clamp(23px, var(--lantern-width), 61px); aspect-ratio: .78;
+  border-radius: 27% 27% 22% 22% / 12% 12% 16% 16%;
+  border: 1px solid #bd7c35a8;
+  background: radial-gradient(ellipse at 47% 80%, #fff5b5 1%, #ffdc8d 36%, #d58a47 80%);
+  box-shadow: inset 0 0 7px #ac632735, 0 0 18px 5px #efb66154;
+  opacity: var(--lantern-opacity, .8);
+  transform: translate3d(0, var(--lantern-shift, 0px), 0) rotate(var(--tilt, 0deg));
+}
+.lantern-field__light::before {
+  content:''; position:absolute; inset: 1px 15%; border-inline: 1px solid #9b642c40;
+  border-radius: 30%; background: linear-gradient(90deg, transparent, #fff1bb7a 50%, transparent);
+}
+.lantern-field__light::after {
+  content:''; position:absolute; left:5%; right:5%; bottom:-1px; height:12%;
+  border-radius:50%; background: radial-gradient(ellipse, #fff9cd 0 24%, #e6a245 28% 55%, #af6b32 60%);
+  border:1px solid #bc853d;
+}
+.lantern-field__light:nth-child(odd) { left:-12px; --tilt:-12deg; }
+.lantern-field__light:nth-child(even) { right:-12px; --tilt:10deg; }
+.lantern-field__light:nth-child(3n) { --lantern-opacity:.6; filter:blur(.4px); }
+@media(max-width: 480px) {
+  .lantern-field__light { width: clamp(20px, var(--lantern-width), 38px); }
+  .lantern-field__light:nth-child(odd) { left:-10px; }
+  .lantern-field__light:nth-child(even) { right:-10px; }
+}
+@media(prefers-reduced-motion: reduce) { .lantern-field__light { transform: none; } }
