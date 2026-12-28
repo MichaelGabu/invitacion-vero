@@ -24,6 +24,8 @@ import lago from './assets/images/faroles.webp'
 import cancionDeVero from './assets/audio/i-see-the-light.mp3'
 import './App.css'
 
+const mostrarItinerario = false
+
 type Acceso = 'cargando' | 'listo' | 'invalido' | 'error'
 export default function App() {
   const { installed, requestInstall } = useHomeScreen()
@@ -82,7 +84,7 @@ export default function App() {
         <Divider type="flower2" />
         <DressCode />
         <Photo src={evento.fotos[1] || lago} alt={evento.fotos[1] ? 'Un recuerdo especial de Vero' : 'Una barca entre faroles dorados'} />
-        <Itinerary />
+        {mostrarItinerario && <Itinerary />}
         <Footer />
         <Confirmation guest={guest} />
         <Divider type="flower4" />
