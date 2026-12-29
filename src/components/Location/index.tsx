@@ -1,51 +1,36 @@
 import { evento } from '../../invitacion'
-import { useEffect, useRef } from 'react';
-import { createScope, utils, animate, onScroll, type Scope } from '../../lib/anime.esm.min.js';
-import './location.css';
-import Button from '../Button';
-import jardinDeLaTorre from '../../assets/images/jardin-de-la-torre.webp';
+import Icon from '../Icons'
+import InvitationCard from '../InvitationCard'
+import jardinDeLaTorre from '../../assets/images/jardin-de-la-torre.webp'
+import './location.css'
 
-const Location = () => {
-    const root = useRef<HTMLDivElement>(null);
-    const scope = useRef<Scope | null>(null); 
+export default function Location() {
+  const { lugar, direccion, mapa } = evento
+  const destino = [lugar, direccion].filter(Boolean).join(', ')
+  const url = /^https?:\/\//i.test(mapa)
+    ? mapa
+    : direccion && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destino)
 
-    useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        scope.current = createScope({ root })
-        scope.current.add(() => {
-            const details = utils.$('.location__content, .location__actions');
-            animate(details, {
-                y: [10, 0],
-                opacity: [0.8, 1],
-                duration: 400,
-                ease: 'easeOutQuad',
-                autoplay: onScroll({ target: root.current!, enter: 'bottom top' })
-            });
-        });
-
-        return () => scope.current?.revert();
-    }, []);
-
-    const url = /^https?:\/\//i.test(evento.mapa) ? evento.mapa : (evento.direccion ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([evento.lugar, evento.direccion].filter(Boolean).join(', ')) : '')
-    const openLocation = () => { if (url) window.open(url, '_blank', 'noopener,noreferrer') }
-
-    return (
-        <section className="section location" ref={root}>
-            <figure className="location__bg">
-                <img className="location__bg-image" src={jardinDeLaTorre} alt="Ilustración del jardín de la torre entre glicinas y faroles" loading="lazy" />
-            </figure>
-            <div className="section__container location__container">
-                <div className="location__content">
-                    <h3 className="location__title">La celebración</h3>
-                    <h4 className="location__subtitle">{evento.lugar || 'Lugar por confirmar'}</h4>
-                    <p className="location__address">{evento.direccion}</p>
-                </div>
-                <div className="location__actions">
-                    {url && <Button label="Ver ubicación" icon="map-pin" onClick={() => openLocation()} />}
-                </div>
-            </div>
-        </section>
-    );
-};
-
-export default Location;
+  return (
+    <section className="section section--light-card location">
+      <InvitationCard
+        title="La celebración"
+        illustration={
+          <img
+            className="location__garden" src={jardinDeLaTorre} width="1199" height="675"
+            alt="Ilustración del jardín de la torre entre glicinas y faroles" loading="lazy"
+          />
+        }
+      >
+        <h3 className="location__venue">{lugar || 'Lugar por confirmar'}</h3>
+        {direccion && <p className="location__address">{direccion}</p>}
+        {url && (
+          <a className="button location__map" href={url} target="_blank" rel="noopener noreferrer">
+            <Icon name="map-pin" size={20} />
+            Ver ubicación
+          </a>
+        )}
+      </InvitationCard>
+    </section>
+  )
+}

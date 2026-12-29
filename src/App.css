@@ -1,4 +1,5 @@
 @import './original.css';
+@import './components/Button/button.css';
 :root {
   --bg-color: var(--vero-parchment); --text-color: var(--vero-ink);
   --primary-color: var(--vero-plum); --secondary-color: var(--vero-gold);
@@ -35,11 +36,7 @@ h1,h2,h3,h4 { font-weight: 600; }
 .parents__item-name { font-size: 1.15rem; }
 .divider[class*="flower"] img { width: 130px; }
 .timer__countdown-item strong { font-family: var(--vero-font-title); }
-.location__bg { margin-bottom: -3rem; }
-.location__bg-image { max-height: 175px; object-fit: cover; }
-.location__bg:after { opacity: .15; }
-.location__container { z-index:1; }
-.location__address:empty, .itinerary__item-time:empty { display:none; }
+.itinerary__item-time:empty { display:none; }
 .sol { color: #9b7234; justify-self: center; }
 .guardar-invitacion { text-align: center; padding: 12px 16px 0; }
 .guardar-invitacion__ayuda { max-width: 34ch; margin: 1rem auto 0; text-align: left; }
@@ -124,19 +121,6 @@ body::before {
 .timer__countdown-separator { align-self:flex-start; margin-top:5px; color:#c3a47f; }
 .timer p { color:var(--vero-parchment); }
 
-.section.location { display:grid; grid-template-columns:minmax(0,1fr); padding:36px 0 16px; }
-.location__bg { margin:0 0 -28px; mask-image:none; mix-blend-mode:normal; }
-.location__bg::after { display:none; }
-.location__bg-image { width:100%; aspect-ratio: 16/9; height:auto; max-height:none; }
-.location .location__container {
-  justify-self:center; width:calc(100% - 48px) !important; gap:17px; padding:24px 15px;
-  background:linear-gradient(145deg,#fffaf1,#faf0e7); border:1px solid #c1a279;
-  outline:1px solid #e4d1b4; outline-offset:-6px; box-shadow:0 8px 18px #3a244322;
-}
-.location__content { gap:6px; }
-.location__title { font:650 .72rem/1.5 var(--vero-font-body); text-transform:uppercase; letter-spacing:.17em; }
-.location__subtitle { font-size:clamp(2rem,8vw,3.25rem); color:var(--vero-night); line-height:1.05; }
-.location__address { font-size:.94rem; color:var(--vero-muted); }
 .itinerary { background:linear-gradient(180deg,transparent,#efe4ef88 25%,#f8eee9 90%,transparent); padding-block:30px; }
 .itinerary__container { gap:17px; }
 .itinerary__list { gap:15px; }
@@ -153,7 +137,6 @@ body::before {
 .itinerary__item-time { color:#714778; font:650 .82rem/1.4 var(--vero-font-body); }
 .itinerary__item-description { max-width:36ch; width:auto; font-size:.91rem; line-height:1.45; color:var(--vero-muted); }
 @media(max-width:360px) {
-  .location .location__container { width:calc(100% - 28px) !important; }
   .timer__countdown { gap:3px; }
   .itinerary__item, .itinerary__item:nth-child(odd) { gap:10px; }
 }
@@ -315,7 +298,7 @@ body::before {
 .date__time--entrance .date__time-label::after { transform:scaleX(-1); }
 .date__time--entrance .date__time-value { font-size:clamp(2.1rem, 8.5vw, 2.6rem); text-shadow:0 0 14px #f8d58a55; }
 /* Ningún dato esencial queda invisible al llegar con un scroll rápido. */
-.invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator,.location__content,.location__actions) {
+.invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator) {
   opacity:1 !important; transform:none !important; translate:none !important; scale:1 !important; filter:none !important;
 }
 .divider--ornament { height:28px; margin-block:calc(var(--section-gap) / 2); align-items:center; }
@@ -341,17 +324,8 @@ body::before {
 .timer__countdown-item strong { font-size:clamp(1.8rem, 8.5vw, 3.2rem); }
 .timer__countdown-item > span { font-size:clamp(.66rem, 2.7vw, .81rem); }
 .timer__countdown-separator { flex:0 0 auto; font-size:1.25rem; margin-top:5px; }
-.invitation main > .section.location { padding:var(--card-space) 0 12px; }
-.location__bg { margin-bottom:-34px; }
-.location .location__container {
-  width:calc(100% - var(--card-gutter) - var(--card-gutter)) !important; border-radius:18px;
-  padding:var(--card-panel); gap:16px;
-}
-.location__content { gap:8px; }
-.location__subtitle { font-size:var(--card-heading); line-height:1.14; text-wrap:balance; }
-.location__address { font-size:var(--card-body); line-height:1.5; }
 .invitation .button { min-height:48px; max-width:100%; padding:12px 20px; border-radius:12px; font-size:.96rem; }
-.location__actions .button,.guardar-invitacion .button { background:var(--vero-paper); color:var(--vero-plum); border-color:#ae92ba; }
+.guardar-invitacion .button { background:var(--vero-paper); color:var(--vero-plum); border-color:#ae92ba; }
 .guardar-invitacion { padding:0 var(--card-gutter) 8px; }
 .regresar { margin:8px auto 24px; }
 @media(max-width:340px) {

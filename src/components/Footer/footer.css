@@ -1,31 +1,3 @@
-.section.footer {
-  padding-block: 18px var(--card-space);
-}
-
-.footer .invitation-card {
-  padding-top: clamp(26px, 7vw, 36px);
-  background: var(--vero-paper);
-  color: var(--vero-ink);
-  border-color: #decaa5;
-  outline: none;
-  box-shadow: 0 5px 14px #48294d12;
-}
-
-.footer .invitation-card::before {
-  width: min(29%, 145px);
-  opacity: .84;
-}
-
-.footer .invitation-card::after {
-  width: min(22%, 116px);
-  opacity: .84;
-}
-
-.footer .invitation-card__title {
-  color: var(--vero-plum);
-  text-shadow: none;
-}
-
 .footer .invitation-card__title::before {
   content: '';
   display: block;
@@ -37,10 +9,6 @@
     url('../../assets/images/sobre-lila.svg') center / contain no-repeat;
   transform: rotate(-6deg);
   filter: drop-shadow(0 3px 3px #43234a33);
-}
-
-.footer .invitation-card__title::after {
-  background: linear-gradient(90deg, transparent, #bf914e, transparent);
 }
 
 .footer__message {

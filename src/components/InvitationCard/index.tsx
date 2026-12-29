@@ -1,9 +1,16 @@
 import type { ReactNode } from 'react'
 import './invitation-card.css'
 
-export default function InvitationCard({ title, children }: { title: string; children: ReactNode }) {
+interface InvitationCardProps {
+  title: string
+  illustration?: ReactNode
+  children: ReactNode
+}
+
+export default function InvitationCard({ title, illustration, children }: InvitationCardProps) {
   return (
     <div className="section__container invitation-card">
+      {illustration}
       <h2 className="invitation-card__title">{title}</h2>
       {children}
     </div>
