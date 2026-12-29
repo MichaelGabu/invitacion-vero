@@ -28,9 +28,10 @@ const mostrarItinerario = false
 
 // Distribución asimétrica: unas luces están cerca y otras al fondo.
 const farolesCarta = [
-  [4, 46, .22], [9, 32, .11], [18, 37, .15], [24, 57, .27],
-  [33, 52, .24], [40, 30, .10], [50, 35, .13], [57, 55, .26],
-  [65, 48, .21], [73, 31, .11], [84, 54, .25], [93, 40, .16],
+  [2, 106, .47], [5, 20, .07], [11, 58, .22], [16, 25, .09],
+  [22, 36, .14], [27, 112, .50], [33, 17, .055], [38, 55, .23],
+  [44, 96, .42], [49, 24, .08], [55, 62, .26], [61, 19, .06],
+  [67, 43, .17], [74, 114, .52], [82, 18, .065], [91, 67, .29],
 ]
 
 function LanternField() {
@@ -44,7 +45,10 @@ function LanternField() {
     const update = () => {
       frame = 0
       if (motion.matches) {
-        lights.forEach(light => light.style.removeProperty('--lantern-shift'))
+        lights.forEach(light => {
+          light.style.removeProperty('--lantern-shift')
+          light.style.removeProperty('--lantern-x')
+        })
         return
       }
       const top = element.getBoundingClientRect().top
@@ -52,9 +56,17 @@ function LanternField() {
       // Solo leen geometría las luces; el desplazamiento no cambia el flujo.
       const shifts = lights.map((light, index) => {
         const y = top + light.offsetTop + light.offsetHeight / 2 - center
-        return Math.max(-95, Math.min(95, -y * farolesCarta[index][2]))
+        const depth = farolesCarta[index][2]
+        const limit = 45 + depth * 500
+        return {
+          vertical: Math.max(-limit, Math.min(limit, -y * depth)),
+          lateral: Math.sin(y / 260 + index * 1.4) * depth * 18,
+        }
       })
-      lights.forEach((light, index) => light.style.setProperty('--lantern-shift', shifts[index].toFixed(1) + 'px'))
+      lights.forEach((light, index) => {
+        light.style.setProperty('--lantern-shift', shifts[index].vertical.toFixed(1) + 'px')
+        light.style.setProperty('--lantern-x', shifts[index].lateral.toFixed(1) + 'px')
+      })
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
     const observer = new ResizeObserver(schedule)
@@ -72,7 +84,9 @@ function LanternField() {
     }
   }, [])
   return <div className="lantern-field" ref={layer} aria-hidden="true">
-    {farolesCarta.map(([top, width], index) => <span key={index} className="lantern-field__light"
+    {farolesCarta.map(([top, width, depth], index) => <span key={index} className="lantern-field__light"
+      data-plane={depth >= .36 ? 'near' : depth >= .18 ? 'mid' : 'far'}
+      data-sprite={depth >= .18 ? (index % 3 === 0 ? 'a' : 'b') : (index % 2 === 0 ? 'c' : 'd')}
       style={{ '--top': top + '%', '--lantern-width': width + 'px' } as CSSProperties} />)}
   </div>
 }
