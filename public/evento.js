@@ -1,9 +1,9 @@
 // El programa incluye datos de muestra editables.
 window.invitacionVero = {
   nombre: "Veronica",
-  fechaISO: "2027-02-27T19:00:00-05:00",
+  fechaISO: "2027-02-27T18:30:00-05:00",
   fecha: "Sábado 27 de febrero de 2027",
-  hora: "7:00 p. m.",
+  hora: "6:30 p. m.",
   lugar: "Salón Social Villas del Rosario",
   direccion: "Transversal 38A # 29B-61 Sur · Bogotá",
   // Ubicación de la celebración.
@@ -15,8 +15,8 @@ window.invitacionVero = {
   ellos: "Traje oscuro con camisa clara.",
   fechaLimite: "13 de febrero de 2027",
   itinerario: [
-    { titulo: "Bienvenida", hora: "5:00 p. m.", descripcion: "Nos encontramos en el jardín para el cóctel de bienvenida." },
-    { titulo: "Entrada de Vero", hora: "5:30 p. m.", descripcion: "Se abren las puertas y empieza mi noche de quince." },
+    { titulo: "Bienvenida", hora: "6:30 p. m.", descripcion: "Nos encontramos en el jardín para el cóctel de bienvenida." },
+    { titulo: "Entrada de Vero", hora: "7:00 p. m.", descripcion: "Se abren las puertas y empieza mi noche de quince." },
     { titulo: "Fotos", hora: "6:00 p. m.", descripcion: "Una foto contigo bajo los faroles del jardín." },
     { titulo: "Brindis", hora: "6:30 p. m.", descripcion: "Unas palabras de mis padres y un brindis por lo que viene." },
     { titulo: "Cena", hora: "7:00 p. m.", descripcion: "Compartiremos la mesa en el salón principal." },
