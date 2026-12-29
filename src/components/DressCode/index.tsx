@@ -13,11 +13,11 @@ export default function DressCode() {
 
         <dl className="dresscode__outfits">
           <div>
-            <dt>Vestido</dt>
+            <dt>Ellas</dt>
             <dd>{ellas || general}</dd>
           </div>
           <div>
-            <dt>Traje</dt>
+            <dt>Ellos</dt>
             <dd>{ellos || general}</dd>
           </div>
         </dl>
