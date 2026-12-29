@@ -128,7 +128,7 @@
 .player [role="status"] { font-size: .87rem; padding-bottom: 10px; }
 
 .audio__playlist {
-  margin-top: 26px;
+  margin-top: calc(var(--section-gap) + var(--space-md));
   text-align: center;
 }
 .audio__playlist h2 {

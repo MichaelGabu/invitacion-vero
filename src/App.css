@@ -285,6 +285,7 @@ body::before {
 .invitation {
   --card-gutter: clamp(18px, 5.3vw, 32px);
   --card-space: clamp(20px, 5.5vw, 32px);
+  --section-gap: clamp(24px, 7vw, 40px);
   --card-panel: clamp(16px, 4.5vw, 28px);
   --card-heading: clamp(1.95rem, 7vw, 2.55rem);
   --card-subheading: clamp(1.55rem, 5.4vw, 2rem);
@@ -302,6 +303,7 @@ body::before {
 .head__date-link { width:46px; height:46px; margin:18px auto 0; background:#382048d9; box-shadow:0 0 16px #e9b86a22; }
 .invitation > main { margin-top:calc(0px - var(--cover-overlap)); z-index:1; }
 .invitation main > .section { padding-inline:var(--card-gutter); }
+.invitation main > .section + .section { margin-block-start:var(--section-gap); }
 .date {
   padding:0 var(--card-gutter) var(--card-space); scroll-margin-top:12px;
   background:linear-gradient(180deg, transparent 0%, #29183de6 23%, #5d4470 52%, #d5bddd 80%, transparent 100%);
@@ -332,7 +334,7 @@ body::before {
 .invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator,.location__content,.location__actions,.dresscode__title,.dresscode__separator,.dresscode__item) {
   opacity:1 !important; transform:none !important; translate:none !important; scale:1 !important; filter:none !important;
 }
-.divider--ornament { height:28px; align-items:center; }
+.divider--ornament { height:28px; margin-block:calc(var(--section-gap) / 2); align-items:center; }
 .divider--ornament .divider__container { opacity:1 !important; clip-path:none !important; mask:none !important; }
 .divider--ornament svg { width:145px; height:auto; }
 /* Espaciado vertical y tamaños compartidos en el resto de la carta. */
@@ -346,7 +348,7 @@ body::before {
 .parents__title { font-size:var(--card-subheading); }
 .parents__item-name { font-size:clamp(1.8rem, 6.8vw, 2.35rem); line-height:1.2; text-wrap:balance; }
 .parents__ornament { width:2.7rem; margin:0 auto; }
-.divider[class*="flower"] { height:clamp(116px, 30vw, 154px); }
+.divider[class*="flower"] { height:clamp(116px, 30vw, 154px); margin-block:var(--section-gap); }
 .timer { padding-block:var(--card-space); }
 .timer .timer__title,.dresscode__title,.confirmation h2 { font-size:var(--card-heading); line-height:1.12; margin:0; }
 .timer__container { gap:16px; }
