@@ -32,6 +32,6 @@ window.invitacionVero = {
   // Para recuperar la entrada general, cambie invitadoMuestra a null.
   invitadoMuestra: { nombre: "Familia Rivera", asientos: 3 },
   invitadosCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdhe7k3UYa8CNk5-Xo0m8rFw-ox27kYgFp8swOPcfYHAIIBFGXQmfm4RQCNt1offFsitQgVheEHIqI/pub?gid=0&single=true&output=csv",
-  whatsapp: "+57 350 1234567", // Provisional para las pruebas de confirmación.
+  whatsapp: "+57 314 2640567", // Número de confirmación de asistencia.
   proyectoFirebase: "", coleccionInvitados: "guests", soloConCodigo: false,
 };
