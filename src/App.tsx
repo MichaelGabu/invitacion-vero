@@ -122,7 +122,7 @@ export default function App() {
   if (acceso === 'error') return <main className="estado"><h1>No pudimos cargar tu invitación</h1><button className="button" onClick={()=>{setAcceso('cargando');setIntento(i=>i+1)}}>Volver a intentar</button></main>
 
   const pista = Number(guest?.cancion || 1) - 1
-  const audio = evento.canciones[pista] || evento.canciones[0] || cancionDeVero
+  const cancionInvitado = evento.canciones[pista] || evento.canciones[0]
   const fecha = Number.isFinite(Date.parse(evento.fechaISO)) ? evento.fechaISO : ''
   function openInvitation() {
     setAbierta(true)
@@ -132,7 +132,7 @@ export default function App() {
     }
   }
   return <>
-    <audio ref={audioRef} src={audio} preload="none" />
+    <audio ref={audioRef} src={cancionInvitado || cancionDeVero} preload="none" />
     {sobreVisible && <Envelope guestName={guest?.nombre || 'Ti'} guestSeats={guest?.asientos} open={abierta} onOpen={openInvitation} />}
     {abierta && <div className="invitation invitation--open" ref={cartaRef} tabIndex={-1}>
       <Head />
@@ -141,7 +141,7 @@ export default function App() {
         <DateSection date={fecha} />
         <Divider />
         <Prayer prayer={evento.oracion} />
-        <Audio audioRef={audioRef} />
+        <Audio audioRef={audioRef} title={cancionInvitado ? 'Los quince de Vero' : 'Kingdom Dance'} />
         <Photo src={evento.fotos[0] || torre} alt={evento.fotos[0] ? 'Recuerdo de Vero' : 'La torre de Rapunzel entre glicinas'} />
         <Parents />
         <Divider type="flower" />
