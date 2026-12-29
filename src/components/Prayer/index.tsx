@@ -10,6 +10,9 @@ interface PrayerProps {
 const Prayer: React.FC<PrayerProps> = ({ prayer }) => {
     const root = useRef<HTMLDivElement>(null);
     const scope = useRef<Scope | null>(null);
+    const closing = "¡Los esperamos!";
+    const hasClosing = prayer.trimEnd().endsWith(closing);
+    const body = hasClosing ? prayer.trimEnd().slice(0, -closing.length).trimEnd() : prayer;
 
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -34,7 +37,10 @@ const Prayer: React.FC<PrayerProps> = ({ prayer }) => {
                 <figure className="prayer__texture">
                     <img className="prayer__texture-image" src={texture} alt="" />
                 </figure>
-                <blockquote className="prayer__text">{prayer}</blockquote>
+                <blockquote className="prayer__text" style={{ maxWidth: '39ch' }}>
+                    <p className="prayer__body" style={{ fontSize: 'clamp(1.12rem, 4.8vw, 1.25rem)', lineHeight: 1.55, margin: 0 }}>{body}</p>
+                    {hasClosing && <p className="prayer__closing" style={{ fontSize: 'clamp(2rem, 8vw, 2.55rem)', lineHeight: 1.15, margin: '1.25rem 0 0' }}>{closing}</p>}
+                </blockquote>
             </div>
         </div>
     );
