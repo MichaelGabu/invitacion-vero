@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70" fill="none">
+  <defs>
+    <linearGradient id="papel" x2="1" y2="1">
+      <stop stop-color="#e6c9ed"/>
+      <stop offset="1" stop-color="#b886c4"/>
+    </linearGradient>
+    <linearGradient id="solapa" x2=".2" y2="1">
+      <stop stop-color="#efd7f1"/>
+      <stop offset="1" stop-color="#c699cf"/>
+    </linearGradient>
+    <path id="hojas" fill="#ffe4a2" d="M5 5q9-2 8 0Q12 7 5 5M5 5q7 3 6 5T5 5M5 5q3 7 1 7T5 5"/>
+  </defs>
+  <rect x=".5" y=".5" width="99" height="69" rx="2" fill="url(#papel)" stroke="#b884b5"/>
+  <path d="M1 69 50 28 99 69" fill="url(#solapa)" stroke="#92639a"/>
+  <path d="M1 11 46 43Q50 46 54 43L99 11V5H1Z" fill="#64376f" opacity=".25"/>
+  <path d="M1 8 46 40Q50 43 54 40L99 8V1H1Z" fill="url(#solapa)" stroke="#956097"/>
+  <g stroke="#ffe4a2">
+    <path d="M1 7 46 39Q50 42 54 39L99 7"/>
+    <rect x="3.5" y="3.5" width="93" height="63" rx="1"/>
+  </g>
+  <use href="#hojas"/>
+  <use href="#hojas" transform="translate(100 0) scale(-1 1)"/>
+  <use href="#hojas" transform="translate(0 70) scale(1 -1)"/>
+  <use href="#hojas" transform="translate(100 70) scale(-1 -1)"/>
+</svg>
