@@ -11,7 +11,7 @@ export default function InvitationCard({ title, illustration, children }: Invita
   return (
     <div className="section__container invitation-card">
       {illustration}
-      <h2 className="invitation-card__title">{title}</h2>
+      <h2 className="invitation-title invitation-card__title">{title}</h2>
       {children}
     </div>
   )

@@ -25,6 +25,18 @@ h1,h2,h3,h4 { font-weight: 600; }
 .button--color-text { --button-bg: var(--vero-plum); --button-color: var(--vero-parchment); }
 .button:focus-visible, a:focus-visible, .envelope__stamp:focus-visible { outline: 3px solid var(--vero-focus); outline-offset: 4px; }
 .section h2, .section h3 { color: var(--vero-plum); }
+.section .invitation-title {
+  margin-block: 0;
+  font: 400 var(--invitation-title-size, clamp(2rem, 11vw, 3.5rem))/1.1 var(--vero-font-name);
+}
+.invitation-title::after {
+  content: '';
+  display: block;
+  width: min(50%, 12rem);
+  height: 1px;
+  margin: 12px auto 16px;
+  background: linear-gradient(90deg, transparent, #bf914e, transparent);
+}
 .date__row { width: 100%; }
 .date__year, .date__month { text-transform: capitalize; }
 .date h2 { margin-bottom: .4rem; }
@@ -32,8 +44,6 @@ h1,h2,h3,h4 { font-weight: 600; }
 .photo__image { aspect-ratio: 4/3; }
 .photo__flowers { width: 45%; left: auto; right: 0; translate: 5% 0; }
 .prayer__text { font: 600 1.55rem/1.45 var(--vero-font-title); color: var(--vero-plum); }
-.parents__ornament { width: 3rem; display: block; margin: 1rem auto; }
-.parents__item-name { font-size: 1.15rem; }
 .divider[class*="flower"] img { width: 130px; }
 .itinerary__item-time:empty { display:none; }
 .sol { color: #9b7234; justify-self: center; }
@@ -96,11 +106,6 @@ body::before {
 .photo:nth-of-type(even) .photo__container { transform:rotate(1.2deg); }
 .photo__image { display:block; aspect-ratio: 5/4; mask-image:none; object-fit:cover; }
 .photo__flowers { width:31%; right:-6%; bottom:-6%; transform:rotate(8deg); filter:drop-shadow(0 3px 2px #52304b22); }
-.parents { padding-top:10px; padding-bottom:26px; }
-.parents__container { gap:8px; }
-.parents__title { font-size:1.6rem; }
-.parents__ornament { margin:3px auto; }
-.parents__item-name { font:600 2.2rem/1.15 var(--vero-font-title); color:var(--vero-plum); }
 .divider[class*="flower"] { height:56px; align-items:center; }
 .divider[class*="flower"] img { width:82px; max-height:54px; object-fit:contain; }
 
@@ -280,7 +285,7 @@ body::before {
 .date__time--entrance .date__time-label::after { transform:scaleX(-1); }
 .date__time--entrance .date__time-value { font-size:clamp(2.1rem, 8.5vw, 2.6rem); text-shadow:0 0 14px #f8d58a55; }
 /* Ningún dato esencial queda invisible al llegar con un scroll rápido. */
-.invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament) {
+.invitation :is(.date__box,.date__month,.date__year) {
   opacity:1 !important; transform:none !important; translate:none !important; scale:1 !important; filter:none !important;
 }
 .divider--ornament { height:28px; margin-block:calc(var(--section-gap) / 2); align-items:center; }
@@ -292,11 +297,6 @@ body::before {
 .invitation main > .audio { padding-block:0 var(--card-space); }
 .invitation main > .photo { padding:12px calc(var(--card-gutter) + 8px) clamp(42px, 11vw, 60px); }
 .photo__container { border-radius:3px; }
-.parents { padding-block:8px 24px; }
-.parents__container { gap:10px; }
-.parents__title { font-size:var(--card-subheading); }
-.parents__item-name { font-size:clamp(1.8rem, 6.8vw, 2.35rem); line-height:1.2; text-wrap:balance; }
-.parents__ornament { width:2.7rem; margin:0 auto; }
 .divider[class*="flower"] { height:clamp(116px, 30vw, 154px); margin-block:var(--section-gap); }
 .invitation .button { min-height:48px; max-width:100%; padding:12px 20px; border-radius:12px; font-size:.96rem; }
 .guardar-invitacion .button { background:var(--vero-paper); color:var(--vero-plum); border-color:#ae92ba; }

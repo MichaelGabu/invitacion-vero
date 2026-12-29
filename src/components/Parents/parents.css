@@ -1,31 +1,33 @@
-.parents__container {
-  display: grid;
-  gap: var(--space-lg);
+.section.parents {
+  position: relative;
+  z-index: 4;
+  padding-block: 0 8px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.parents__title {
-  font-size: var(--h5-font-size);
-  font-weight: 400;
-  margin: 0;
+
+.parents .invitation-title {
+  max-width: 9em;
+  margin-inline: auto;
 }
-.parents__list {
-  display: grid;
-  place-items: center;
-  gap: calc(var(--space-md) * 1.5);
-  list-style: none;
+
+.parents__names {
+  color: #3d205e;
+  font: 600 clamp(1.875rem, 9.5vw, 2.875rem)/1.15 var(--vero-font-title);
 }
-.parents__item {
-  display: grid;
-  gap: var(--space-sm);
-  width: 100%;
+
+.parents__names span {
+  display: block;
+  margin: .08em auto .28em;
+  color: #986628;
+  font: 400 .85em/1 var(--vero-font-name);
 }
-.parents__item-title {
-  font-size: var(--h5-font-size);
-  font-weight: 400;
-  margin: 0;
-}
-.parents__item-name {
-  font-size: var(--h3-font-size);
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.25;
+
+.parents__message {
+  max-width: 32ch;
+  margin-inline: auto;
+  color: var(--vero-plum);
+  font-size: clamp(.9375rem, 4.2vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.6;
 }
