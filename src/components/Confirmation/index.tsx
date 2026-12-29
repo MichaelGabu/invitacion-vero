@@ -6,11 +6,11 @@ import InvitationCard from '../InvitationCard'
 import './confirmation.css'
 
 export default function Confirmation({ guest }: {guest: Guest | null}) {
+  const maxCupos = guest?.asientos ?? 1
   const [nombre, setNombre] = useState(guest?.nombre || '')
   const [asiste, setAsiste] = useState(true)
-  const [cupos, setCupos] = useState('1')
+  const [cupos, setCupos] = useState(String(maxCupos))
   const telefono = String(evento.whatsapp || '').replace(/\D/g,'')
-  const maxCupos = guest?.asientos ?? 1
 
   function ajustarCupos(cambio: number) {
     const nuevo = Math.trunc(Number(cupos)) + cambio
