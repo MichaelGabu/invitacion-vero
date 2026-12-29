@@ -280,3 +280,126 @@ body::before {
   .lantern-field__light[data-plane="far"]:nth-child(even) { right:5px; }
 }
 @media(prefers-reduced-motion: reduce) { .lantern-field__light { transform:rotate(var(--tilt, 0deg)); } }
+
+/* Dirección de arte: ritmo compartido, una portada continua y lectura inmediata. */
+.invitation {
+  --card-gutter: clamp(18px, 5.3vw, 32px);
+  --card-space: clamp(20px, 5.5vw, 32px);
+  --card-panel: clamp(16px, 4.5vw, 28px);
+  --card-heading: clamp(1.95rem, 7vw, 2.55rem);
+  --card-subheading: clamp(1.55rem, 5.4vw, 2rem);
+  --card-body: clamp(.92rem, 3.8vw, 1rem);
+  --cover-overlap: clamp(42px, 11vw, 62px);
+}
+.invitation > .head { min-height: max(500px, 84vh); min-height: max(500px, 84svh); z-index:0; }
+.head__caption {
+  padding: clamp(50px, 9vh, 86px) var(--card-gutter) calc(var(--cover-overlap) + 20px);
+  background: linear-gradient(180deg, transparent, #2a193ed9 44%, #21132fee 100%);
+  animation:none;
+}
+.head__caption .cover-title__signature { font-size:clamp(3.2rem, min(18cqi, 11dvh), 6.3rem); }
+.head__caption .cover-title__occasion { font-size:clamp(2.35rem, min(13.2cqi, 8dvh), 4.8rem); }
+.head__date-link { width:46px; height:46px; margin:18px auto 0; background:#382048d9; box-shadow:0 0 16px #e9b86a22; }
+.invitation > main { margin-top:calc(0px - var(--cover-overlap)); z-index:1; }
+.invitation main > .section { padding-inline:var(--card-gutter); }
+.date {
+  padding:0 var(--card-gutter) var(--card-space); scroll-margin-top:12px;
+  background:linear-gradient(180deg, transparent 0%, #29183de6 23%, #5d4470 52%, #d5bddd 80%, transparent 100%);
+}
+.date__container {
+  padding:22px var(--card-panel) 20px; gap:14px;
+  border-radius:34px 34px 14px 14px; border:1px solid #d7b66d; outline:1px solid #e2c17b55; outline-offset:-6px;
+  color:#fff5da; background:radial-gradient(ellipse at 50% 0%,#63447f,#38234edc 62%,#2b193feF),url('./assets/images/cielo.webp') center/cover;
+  box-shadow:0 12px 22px #2b19334d,0 0 24px #f2c77a20;
+}
+.date__container::before { content:''; position:absolute; top:0; left:50%; width:10px; height:10px; border:1px solid #f8e1ac; background:#cda45d; transform:translate(-50%,-50%) rotate(45deg); box-shadow:0 0 12px #f4c77788; }
+.date__info { color:#ffe7a5; gap:10px; }
+.date__month { font-size:clamp(1.85rem, 7.5vw, 2.45rem); }
+.date__year { font-size:clamp(1.25rem, 4.8vw, 1.6rem); color:#e6cdeb; }
+.date__row { gap:clamp(3px, 1vw, 8px); }
+.date__box { padding:8px 0 10px; }
+.date__box-day { font-size:clamp(.63rem, 2.7vw, .78rem); }
+.date__box-date { font-size:clamp(1.5rem, 7vw, 2.15rem); }
+.date__box--before-yesterday > div,.date__box--after-tomorrow > div { opacity:.43; color:#f0ddf1; filter:blur(1.15px); }
+.date__box--yesterday > div,.date__box--tomorrow > div { opacity:.7; color:#f4e4f5; filter:blur(.45px); }
+.date__box--d { flex:1.5 1 0; background:linear-gradient(145deg,#fff0b8,#e7b969); color:#38204e; border-radius:32px 32px 5px 5px; box-shadow:inset 0 0 0 1px #f9e9b7,0 3px 14px #ecbd695c; }
+.date__box--d .date__box-date { font-size:clamp(2.35rem, 10vw, 3.25rem); }
+.date__box--d .date__box-day { font-size:clamp(.72rem, 2.8vw, .86rem); }
+.date__time { color:#ffedbc; gap:9px; }
+.date__time-label { color:#e6cdeb; }
+.date__time time { font-size:clamp(1.55rem, 6vw, 1.8rem); }
+/* Ningún dato esencial queda invisible al llegar con un scroll rápido. */
+.invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator,.location__content,.location__actions,.dresscode__title,.dresscode__separator,.dresscode__item) {
+  opacity:1 !important; transform:none !important; translate:none !important; scale:1 !important; filter:none !important;
+}
+.divider--ornament { height:28px; align-items:center; }
+.divider--ornament .divider__container { opacity:1 !important; clip-path:none !important; mask:none !important; }
+.divider--ornament svg { width:145px; height:auto; }
+/* Espaciado vertical y tamaños compartidos en el resto de la carta. */
+.prayer { padding-block:var(--card-space) 18px; }
+.prayer__text { width:100%; }
+.invitation main > .audio { padding-block:0 var(--card-space); }
+.invitation main > .photo { padding:12px calc(var(--card-gutter) + 8px) clamp(42px, 11vw, 60px); }
+.photo__container { border-radius:3px; }
+.parents { padding-block:8px 24px; }
+.parents__container { gap:10px; }
+.parents__title { font-size:var(--card-subheading); }
+.parents__item-name { font-size:clamp(1.8rem, 6.8vw, 2.35rem); line-height:1.2; text-wrap:balance; }
+.parents__ornament { width:2.7rem; margin:0 auto; }
+.divider[class*="flower"] { height:clamp(116px, 30vw, 154px); }
+.timer { padding-block:var(--card-space); }
+.timer .timer__title,.dresscode__title,.confirmation h2 { font-size:var(--card-heading); line-height:1.12; margin:0; }
+.timer__container { gap:16px; }
+.timer__countdown { width:100%; gap:clamp(3px, 1.8vw, 12px); }
+.timer__countdown-item { min-width:0; flex:1 1 0; gap:6px; }
+.timer__countdown-item strong { font-size:clamp(1.8rem, 8.5vw, 3.2rem); }
+.timer__countdown-item > span { font-size:clamp(.66rem, 2.7vw, .81rem); }
+.timer__countdown-separator { flex:0 0 auto; font-size:1.25rem; margin-top:5px; }
+.invitation main > .section.location { padding:var(--card-space) 0 12px; }
+.location__bg { margin-bottom:-34px; }
+.location .location__container {
+  width:calc(100% - var(--card-gutter) - var(--card-gutter)) !important; border-radius:18px;
+  padding:var(--card-panel); gap:16px;
+}
+.location__content { gap:8px; }
+.location__subtitle { font-size:var(--card-heading); line-height:1.14; text-wrap:balance; }
+.location__address { font-size:var(--card-body); line-height:1.5; }
+.dresscode { padding-block:18px var(--card-space); }
+.dresscode__container { gap:16px; }
+.dresscode__row { display:grid; grid-template-columns:minmax(0, 1fr) 1px minmax(0, 1fr); gap:clamp(9px, 2vw, 16px); border:1px solid #d5c0c5; border-radius:16px; padding:var(--card-panel) clamp(12px,3vw,20px); }
+.dresscode__item { min-width:0; padding:0; gap:8px; }
+.dresscode__subtitle { font-size:var(--card-subheading); }
+.dresscode__text { font-size:var(--card-body); line-height:1.5; }
+.dresscode__separator { width:1px; height:auto; background:#cdb6cf; }
+.footer { padding-block:12px var(--card-space); }
+.footer__container { gap:24px; }
+.footer__rainenvelopes { gap:8px; }
+.footer__rainenvelopes-texture { width:min(100%, 9rem); }
+.footer__rainenvelopes-text { font-size:var(--card-subheading); color:var(--vero-plum); }
+.footer__rainenvelopes-icon-icon { width:2.75rem; }
+.footer__prayer { padding-top:0; }
+.footer__prayer p { font-size:var(--card-body); line-height:1.6; }
+.confirmation { padding-block:8px var(--card-space); }
+.confirmation__container { padding:var(--card-panel); gap:14px; }
+.confirmation__container p { max-width:34ch; font-size:var(--card-body); line-height:1.5; }
+.confirmation form { gap:14px; }
+.confirmation form input:not([type=radio]) { min-height:48px; font-size:1rem; }
+.confirmation form .button { width:100%; }
+.invitation .button { min-height:48px; max-width:100%; padding:12px 20px; border-radius:12px; font-size:.96rem; }
+.location__actions .button,.guardar-invitacion .button { background:var(--vero-paper); color:var(--vero-plum); border-color:#ae92ba; }
+.guardar-invitacion { padding:0 var(--card-gutter) 8px; }
+.regresar { margin:8px auto 24px; }
+@media(max-width:340px) {
+  .invitation { --card-gutter:16px; --card-panel:14px; }
+  .date__container { padding-inline:10px; }
+  .date__row { gap:2px; }
+  .dresscode__row { grid-template-columns:1fr; gap:16px; }
+  .dresscode__separator { width:100%; height:1px; }
+  .timer__countdown-item > span { font-size:.64rem; }
+}
+@media(max-width:480px) {
+  .lantern-field__light[data-plane="mid"]:nth-child(odd) { left:-17px; }
+  .lantern-field__light[data-plane="mid"]:nth-child(even) { right:-17px; }
+  .lantern-field__light[data-plane="far"]:nth-child(odd) { left:0; }
+  .lantern-field__light[data-plane="far"]:nth-child(even) { right:0; }
+}
