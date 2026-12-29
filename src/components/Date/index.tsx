@@ -28,6 +28,7 @@ const dateBox = (date: Date, className: string, highLight: boolean) => {
 const DateComponent: React.FC<DateProps> = ({ date }) => {
     // Parse the date string to a Date object
     const d = new Date(date.slice(0, 10) + 'T12:00:00');
+    const entrada = evento.itinerario.find(actividad => actividad.titulo === 'Entrada de Vero');
     const yesterday = new Date(d);
     yesterday.setDate(d.getDate() - 1);
     const before_yesterday = new Date(d);
@@ -124,7 +125,10 @@ const DateComponent: React.FC<DateProps> = ({ date }) => {
                         <span>{d.getFullYear()}</span>
                     </div>
                 </div>
-                {evento.hora && <p className="date__time"><span className="date__time-label">Hora</span><time dateTime={date}>{evento.hora}</time></p>}
+                {evento.hora && <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 24px', width: '100%'}}>
+                    <p className="date__time" style={{flexDirection: 'column', alignItems: 'center', gap: 5}}><span className="date__time-label">Llegada de invitados</span><time dateTime={date}>{evento.hora}</time></p>
+                    {entrada && <p className="date__time" style={{flexDirection: 'column', alignItems: 'center', gap: 5}}><span className="date__time-label">Entrada de Vero</span><span style={{font: '600 clamp(1.55rem, 6vw, 1.8rem)/1.1 var(--vero-font-title)'}}>{entrada.hora}</span></p>}
+                </div>}
             </div>
         </section>
     );
