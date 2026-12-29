@@ -15,7 +15,7 @@ export default function Confirmation({ guest }: {guest: Guest | null}) {
     if (!nombre.trim()) { campo.setCustomValidity('Escribe tu nombre.'); campo.reportValidity(); return }
     const cantidad = guest && guest.asientos > 1 ? ' para ' + cupos + (cupos === '1' ? ' persona' : ' personas') : ''
     const respuesta = asiste ? 'Confirmo mi asistencia' + cantidad + '.' : 'Esta vez no podré asistir.'
-    const texto = '¡Hola, ' + evento.nombre + '! Soy ' + nombre.trim() + '. ' + respuesta + ' Gracias por invitarme a tus quince años.'
+    const texto = '¡Hola! Soy ' + nombre.trim() + '. ' + respuesta + ' Muchas gracias por la invitación a celebrar los quince años de Vero.'
     window.open('https://wa.me/' + telefono + '?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer')
   }
   return <section className="section confirmation"><div className="section__container confirmation__container">
