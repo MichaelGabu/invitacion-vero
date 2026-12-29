@@ -4,7 +4,7 @@ export interface Guest {
   codigo: string
   cancion?: string
 }
-interface Actividad { titulo: string; hora: string; descripcion: string }
+interface Actividad { titulo: string; hora: string }
 export interface AlbumPhoto { src: string; alt: string }
 interface Evento {
   invitadoMuestra: Pick<Guest, "nombre" | "asientos"> | null;

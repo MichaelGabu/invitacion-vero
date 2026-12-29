@@ -28,7 +28,7 @@ const dateBox = (date: Date, className: string, highLight: boolean) => {
 const DateComponent: React.FC<DateProps> = ({ date }) => {
     // Parse the date string to a Date object
     const d = new Date(date.slice(0, 10) + 'T12:00:00');
-    const entrada = evento.itinerario.find(actividad => actividad.titulo === 'Entrada de Vero');
+    const presentacion = evento.itinerario.find(actividad => actividad.titulo === 'Presentación');
     const yesterday = new Date(d);
     yesterday.setDate(d.getDate() - 1);
     const before_yesterday = new Date(d);
@@ -131,10 +131,10 @@ const DateComponent: React.FC<DateProps> = ({ date }) => {
                         <time className="date__time-value" dateTime={date}>{evento.hora}</time>
                     </p>
                 )}
-                {entrada?.hora && (
+                {presentacion?.hora && (
                     <p className="date__time date__time--entrance">
-                        <span className="date__time-label">{entrada.titulo}</span>
-                        <span className="date__time-value">{entrada.hora}</span>
+                        <span className="date__time-label">{presentacion.titulo}</span>
+                        <span className="date__time-value">{presentacion.hora}</span>
                     </p>
                 )}
             </div>

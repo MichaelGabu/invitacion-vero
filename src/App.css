@@ -45,8 +45,6 @@ h1,h2,h3,h4 { font-weight: 600; }
 .photo__flowers { width: 45%; left: auto; right: 0; translate: 5% 0; }
 .prayer__text { font: 600 1.55rem/1.45 var(--vero-font-title); color: var(--vero-plum); }
 .divider[class*="flower"] img { width: 130px; }
-.itinerary__item-time:empty { display:none; }
-.sol { color: #9b7234; justify-self: center; }
 .guardar-invitacion { text-align: center; padding: 12px 16px 0; }
 .guardar-invitacion__ayuda { max-width: 34ch; margin: 1rem auto 0; text-align: left; }
 .guardar-invitacion__ayuda ol { padding-inline-start: 1.5em; }
@@ -108,25 +106,6 @@ body::before {
 .photo__flowers { width:31%; right:-6%; bottom:-6%; transform:rotate(8deg); filter:drop-shadow(0 3px 2px #52304b22); }
 .divider[class*="flower"] { height:56px; align-items:center; }
 .divider[class*="flower"] img { width:82px; max-height:54px; object-fit:contain; }
-
-.itinerary { background:linear-gradient(180deg,transparent,#efe4ef88 25%,#f8eee9 90%,transparent); padding-block:30px; }
-.itinerary__container { gap:17px; }
-.itinerary__list { gap:15px; }
-.itinerary__item, .itinerary__item:nth-child(odd) {
-  display:grid; grid-template-columns:45px minmax(0,1fr); gap:15px; align-items:center;
-}
-.itinerary__item::after { left:22px; }
-.itinerary__item .itinerary__item-icon,.itinerary__item:nth-child(odd) .itinerary__item-icon { order:0; grid-column:1; grid-row:1; justify-self:center; z-index:1; }
-.itinerary__item-icon-wrapper { width:42px; aspect-ratio:1; border:1px solid #c8ad82; border-radius:50%; background:#fff9ed; box-shadow:0 2px 5px #321b3520; }
-.itinerary__item-icon-icon { color:var(--vero-plum); }
-.itinerary__item .itinerary__item-content,.itinerary__item:nth-child(odd) .itinerary__item-content { position:relative; z-index:1; order:1; grid-area:1/2; text-align:left; gap:3px; place-items:start; }
-.itinerary__item-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px; }
-.itinerary__item-title { font-size:1.6rem; }
-.itinerary__item-time { color:#714778; font:650 .82rem/1.4 var(--vero-font-body); }
-.itinerary__item-description { max-width:36ch; width:auto; font-size:.91rem; line-height:1.45; color:var(--vero-muted); }
-@media(max-width:360px) {
-  .itinerary__item, .itinerary__item:nth-child(odd) { gap:10px; }
-}
 
 /* Ocho ramos únicos de acuarela, con siluetas y especies distintas. */
 .invitation main { isolation: isolate; }

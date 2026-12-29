@@ -24,7 +24,7 @@ import lago from './assets/images/faroles.webp'
 import cancionDeVero from './assets/audio/kingdom-dance.mp3'
 import './App.css'
 
-const mostrarItinerario = false
+const mostrarItinerario = true
 
 // Distribución asimétrica: unas luces están cerca y otras al fondo.
 const farolesCarta = [

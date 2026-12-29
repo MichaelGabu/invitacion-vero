@@ -20,13 +20,11 @@ window.invitacionVero = {
   ],
   fechaLimite: "13 de febrero de 2027",
   itinerario: [
-    { titulo: "Bienvenida", hora: "6:30 p. m.", descripcion: "Nos encontramos en el jardín para el cóctel de bienvenida." },
-    { titulo: "Entrada de Vero", hora: "7:00 p. m.", descripcion: "Se abren las puertas y empieza mi noche de quince." },
-    { titulo: "Fotos", hora: "6:00 p. m.", descripcion: "Una foto contigo bajo los faroles del jardín." },
-    { titulo: "Brindis", hora: "6:30 p. m.", descripcion: "Unas palabras de mis padres y un brindis por lo que viene." },
-    { titulo: "Cena", hora: "7:00 p. m.", descripcion: "Compartiremos la mesa en el salón principal." },
-    { titulo: "Vals y fiesta", hora: "8:00 p. m.", descripcion: "Después de mi primer vals, la pista es de todos." },
-    { titulo: "Despedida", hora: "11:00 p. m.", descripcion: "Un último abrazo antes de volver a casa." },
+    { titulo: "Bienvenida", hora: "6:30 p. m." },
+    { titulo: "Presentación", hora: "7:00 p. m." },
+    { titulo: "Cena", hora: "8:00 p. m." },
+    { titulo: "Baile", hora: "9:00 p. m." },
+    { titulo: "Despedida", hora: "2:30 a. m." },
   ],
   fotos: [], canciones: [],
   // Cada entrada reemplaza una foto del álbum, en el orden indicado.
