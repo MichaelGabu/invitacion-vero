@@ -32,6 +32,7 @@
   color: var(--vero-parchment);
 }
 .head__date-link {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
@@ -44,7 +45,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .head__caption { animation: head-caption-reveal .85s .45s var(--vero-ease) both; }
-  .head__date-link svg { animation: head-arrow-nudge 1.5s 1.3s ease-in-out 3; }
+  .head__date-link::before { inset: -1px; }
+  .head__date-link.gold-pulse svg { animation: head-arrow-nudge 1.5s 1.3s ease-in-out 3; }
 }
 @keyframes head-caption-reveal {
   from { opacity: 0; transform: translateY(10px); }

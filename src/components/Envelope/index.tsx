@@ -63,10 +63,20 @@ export default function Envelope({ guestName, guestSeats, open, onOpen }: Envelo
         <div className="envelope__recipient">
           <p className="envelope__kicker">{guestSeats ? 'Invitación para' : 'Una carta para'}</p>
           <h2>{guestSeats ? guestName : 'Ti'}</h2>
-          {!!guestSeats && <p>{guestSeats} {guestSeats === 1 ? 'lugar reservado' : 'lugares reservados'}</p>}
+          {!!guestSeats && (
+            <p className="envelope__seats">
+              {guestSeats} {guestSeats === 1 ? 'cupo reservado' : 'cupos reservados'}
+            </p>
+          )}
           {estado === 'error' && <p role="status">No se pudo reproducir el video.</p>}
-          <button type="button" className="envelope__play" onClick={reproducir}>
-            {estado === 'error' ? 'Abrir invitación' : 'Reproducir invitación'}
+          <button type="button" className="envelope__play gold-pulse" onClick={reproducir}>
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+              strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 15a7 7 0 1 1 10 0" />
+              <path d="M10 20V10a2 2 0 0 1 4 0v7-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3q0 4-3 8H12l-7-9a2 2 0 0 1 3-3Z" />
+            </svg>
+            <span className="envelope__touch">Toca la tarjeta para abrirla</span>
+            <span className="envelope__click">Haz clic en la tarjeta para abrirla</span>
           </button>
         </div>
       </div>}

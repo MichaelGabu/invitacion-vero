@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Icon from '../Icons'
 import CoverTitle from '../CoverTitle'
 import fondo from '../../assets/images/rapunzel/01-fondo.webp'
@@ -18,6 +18,7 @@ const layers = [
 
 export default function Head() {
   const header = useRef<HTMLElement>(null)
+  const [dateOpened, setDateOpened] = useState(false)
 
   useEffect(() => {
     const element = header.current
@@ -80,7 +81,12 @@ export default function Head() {
       </div>
       <div className="head__caption">
         <CoverTitle />
-        <a className="head__date-link" href="#fecha" aria-label="Ver la fecha de la celebración">
+        <a
+          className={dateOpened ? 'head__date-link' : 'head__date-link gold-pulse'}
+          href="#fecha"
+          aria-label="Ver la fecha de la celebración"
+          onClick={() => setDateOpened(true)}
+        >
           <Icon name="arrow-down" />
         </a>
       </div>

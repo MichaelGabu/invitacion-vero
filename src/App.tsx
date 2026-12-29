@@ -11,8 +11,6 @@ import Itinerary from './components/Itinerary'
 import Parents from './components/Parents'
 import Confirmation from './components/Confirmation'
 import Footer from './components/Footer'
-import SaveInvitation from './components/SaveInvitation'
-import useHomeScreen from './components/SaveInvitation/useHomeScreen'
 import Divider from './components/Divider'
 import Loading from './components/Loading'
 import NotFound from './components/NotFound'
@@ -93,7 +91,6 @@ function LanternField() {
 
 type Acceso = 'cargando' | 'listo' | 'invalido' | 'error'
 export default function App() {
-  const { installed, requestInstall } = useHomeScreen()
   const codigo = new URLSearchParams(window.location.search).get('guest')
   const [guest, setGuest] = useState<Guest | null>(() => codigo === null && !evento.soloConCodigo ? invitadoDeMuestra() : null)
   const [acceso, setAcceso] = useState<Acceso>(codigo === null ? (evento.soloConCodigo ? 'invalido' : 'listo') : 'cargando')
@@ -154,7 +151,6 @@ export default function App() {
         <Footer />
         <Confirmation guest={guest} />
         <Divider type="flower4" />
-        {!installed && <SaveInvitation requestInstall={requestInstall} />}
         <button className="regresar" onClick={()=>{
           audioRef.current?.pause(); setAbierta(false); setSobreVisible(true); window.scrollTo({top:0,behavior:'instant'})
           requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.envelope__play')?.focus())

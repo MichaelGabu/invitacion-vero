@@ -27,7 +27,7 @@ dist/index.html es la entrada del sitio. dist/invitacion.html es una copia autoc
 
 ## Recorrido
 
-1. Portada personalizada con nombre y cupos. Toque la portada o active «Reproducir invitación» para ver el video y entrar a la carta.
+1. Portada personalizada con nombre y cupos. Toque o haga clic en cualquier parte de la tarjeta para ver el video y entrar a la carta.
 2. Encabezado, calendario de cinco días con el día de la celebración resaltado, oración y control de música.
 3. Primer recuerdo, bendición de la familia y cuenta regresiva.
 4. Lugar, dirección y mapa, vestuario y segundo recuerdo.

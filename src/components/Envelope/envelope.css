@@ -61,7 +61,7 @@
   justify-content: space-between;
   text-align: center;
   padding: 9% 5% 5%;
-  background: linear-gradient(180deg, #21112ecc, transparent 43%, transparent 63%, #21112ef2);
+  background: linear-gradient(180deg, #21112ecc, transparent 43%, transparent 60%, #21112edb 87%, #21112ef7);
   text-shadow: 0 2px 7px #251334;
 }
 
@@ -86,28 +86,88 @@
   margin-top: .6rem;
   font: 500 clamp(.8rem, 3cqi, 1rem)/1.4 var(--vero-font-body);
 }
-.envelope__recipient h2 { font-size: clamp(1.5rem, 7cqw, 2.4rem); overflow-wrap: anywhere; }
-.envelope__recipient p { line-height: 1.35; }
-.envelope__play {
-  margin-top: .55rem;
-  padding: .55rem 1.2rem;
-  min-height: 44px;
-  border: 1px solid #e6c184;
-  border-radius: var(--vero-radius-control);
-  background: #382047;
-  color: #fff6df;
-  font-weight: 600;
+.envelope__recipient h2 {
+  margin-block: .12em .23em;
+  font-size: clamp(1.65rem, min(8.5cqi, 5dvh), 2.7rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-/* El área de activación del botón abarca toda la portada. */
+.envelope__recipient p { line-height: 1.35; }
+
+.envelope__seats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8em;
+  font-size: clamp(.875rem, 3.8cqi, 1rem);
+  font-weight: 500;
+}
+
+.envelope__seats::before,
+.envelope__seats::after {
+  content: '';
+  width: 2.4em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f8d58a);
+}
+
+.envelope__seats::after { transform: scaleX(-1); }
+
+/* La indicación es texto sin marco. Su área de activación cubre la portada. */
+.envelope__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  margin: clamp(12px, 2.6dvh, 26px) auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffe4a7;
+  font: 600 clamp(.8rem, 3.6cqi, .95rem)/1.35 var(--vero-font-body);
+  text-shadow: inherit;
+}
+
+.envelope__play svg { flex: none; }
 .envelope__play::after { content: ''; position: absolute; inset: 0; }
-.envelope__play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.envelope__play:focus-visible { outline: 2px solid #ffe4a7; outline-offset: 5px; }
+.envelope__click { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .envelope__touch { display: none; }
+  .envelope__click { display: inline; }
+}
+
+/* El sello se desplaza con el recorte de la ilustración 720 × 1280. */
+@media (prefers-reduced-motion: no-preference) {
+  .envelope__play::before {
+    --image-width: max(100cqi, 100dvh * 9 / 16);
+    left: calc(50% + var(--image-width) * .018);
+    top: calc(50% + var(--image-width) * .183);
+    translate: -50% -50%;
+    width: calc(var(--image-width) * .164);
+    aspect-ratio: 1;
+  }
+  .envelope__overlay--leaving .envelope__play::before { animation: none; }
+}
 
 @media (max-width: 767px), (orientation: landscape) and (max-height: 600px), (hover: none) and (pointer: coarse) {
   .envelope__overlay {
     padding: max(3dvh, env(safe-area-inset-top)) max(5%, env(safe-area-inset-right))
       max(3dvh, env(safe-area-inset-bottom)) max(5%, env(safe-area-inset-left));
   }
+}
 
-  .envelope__recipient h2 { font-size: clamp(1.5rem, min(7cqw, 8dvh), 2.4rem); }
+@media (orientation: landscape) and (max-height: 600px) {
+  .envelope__still, .envelope__video { object-position: center calc(50% - 18.3cqi); }
+  .envelope__play::before { top: 50%; --pulse-scale: 1.1; }
+  .envelope__overlay {
+    padding-block: 10px;
+    background: linear-gradient(#21112eee, #21112e66 33%, transparent 47%, transparent 53%, #21112edb 74%, #21112ef7);
+  }
+  .envelope__heading .cover-title__signature { font-size: 11dvh; }
+  .envelope__heading .cover-title__occasion { font-size: 8dvh; }
+  .envelope__heading .envelope__date { margin-top: 2px; font-size: .85rem; }
+  .envelope__recipient h2 { font-size: 1.45rem; }
+  .envelope__play { margin-top: 6px; }
 }

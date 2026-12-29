@@ -9,6 +9,23 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .gold-pulse::before {
+    content: '';
+    position: absolute;
+    border: 2px solid #fff2bf;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffda85, inset 0 0 8px #ffda85;
+    pointer-events: none;
+    opacity: 0;
+    animation: gold-pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes gold-pulse {
+  0% { transform: scale(.98); opacity: 0; }
+  18% { opacity: .95; }
+  72%, 100% { transform: scale(var(--pulse-scale, 1.58)); opacity: 0; }
+}
 body { background: #e7dbea; }
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -45,11 +62,6 @@ h1,h2,h3,h4 { font-weight: 600; }
 .photo__flowers { width: 45%; left: auto; right: 0; translate: 5% 0; }
 .prayer__text { font: 600 1.55rem/1.45 var(--vero-font-title); color: var(--vero-plum); }
 .divider[class*="flower"] img { width: 130px; }
-.guardar-invitacion { text-align: center; padding: 12px 16px 0; }
-.guardar-invitacion__ayuda { max-width: 34ch; margin: 1rem auto 0; text-align: left; }
-.guardar-invitacion__ayuda ol { padding-inline-start: 1.5em; }
-.guardar-invitacion__ayuda li + li { margin-top: .45em; }
-.guardar-invitacion .button:focus-visible { outline: 3px solid var(--vero-focus); outline-offset: 4px; }
 .regresar { margin: 10px auto 32px; display:block; padding:10px; min-height:44px; border:0; background:none; text-decoration:underline; color:var(--vero-plum); }
 .estado { margin: 25vh auto; width:min(90%,540px); }
 @media(max-width:420px) {
@@ -278,8 +290,6 @@ body::before {
 .photo__container { border-radius:3px; }
 .divider[class*="flower"] { height:clamp(116px, 30vw, 154px); margin-block:var(--section-gap); }
 .invitation .button { min-height:48px; max-width:100%; padding:12px 20px; border-radius:12px; font-size:.96rem; }
-.guardar-invitacion .button { background:var(--vero-paper); color:var(--vero-plum); border-color:#ae92ba; }
-.guardar-invitacion { padding:0 var(--card-gutter) 8px; }
 .regresar { margin:8px auto 24px; }
 @media(max-width:340px) {
   .invitation { --card-gutter:16px; --card-panel:14px; }
