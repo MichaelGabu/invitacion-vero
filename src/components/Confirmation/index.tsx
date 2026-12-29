@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { evento } from '../../invitacion'
 import type { Guest } from '../../invitacion'
+import InvitationCard from '../InvitationCard'
 import './confirmation.css'
 
 export default function Confirmation({ guest }: {guest: Guest | null}) {
@@ -9,27 +10,79 @@ export default function Confirmation({ guest }: {guest: Guest | null}) {
   const [asiste, setAsiste] = useState(true)
   const [cupos, setCupos] = useState('1')
   const telefono = String(evento.whatsapp || '').replace(/\D/g,'')
+  const maxCupos = guest?.asientos ?? 1
+
+  function ajustarCupos(cambio: number) {
+    const nuevo = Math.trunc(Number(cupos)) + cambio
+    setCupos(String(Math.max(1, Math.min(maxCupos, nuevo))))
+  }
+
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const campo = e.currentTarget.elements.namedItem('nombre') as HTMLInputElement
     if (!nombre.trim()) { campo.setCustomValidity('Escribe tu nombre.'); campo.reportValidity(); return }
-    const cantidad = guest && guest.asientos > 1 ? ' para ' + cupos + (cupos === '1' ? ' persona' : ' personas') : ''
+    const cantidad = maxCupos > 1 ? ' para ' + cupos + (cupos === '1' ? ' persona' : ' personas') : ''
     const respuesta = asiste ? 'Confirmo mi asistencia' + cantidad + '.' : 'Esta vez no podré asistir.'
     const texto = '¡Hola! Soy ' + nombre.trim() + '. ' + respuesta + ' Muchas gracias por la invitación a celebrar los quince años de Vero.'
     window.open('https://wa.me/' + telefono + '?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer')
   }
-  return <section className="section confirmation"><div className="section__container confirmation__container">
-    <h2>Confirma tu asistencia</h2>
-    {evento.fechaLimite && <p>Por favor, responde antes del {evento.fechaLimite}.</p>}
-    <form onSubmit={enviar}>
-      <label>Tu nombre<input name="nombre" required maxLength={100} autoComplete="name" value={nombre} onChange={e=>{e.target.setCustomValidity('');setNombre(e.target.value)}} /></label>
-      <fieldset><legend>¿Podrás acompañarnos?</legend><div className="opciones">
-        <label><input type="radio" name="asiste" checked={asiste} onChange={()=>setAsiste(true)} /> Sí, asistiré</label>
-        <label><input type="radio" name="asiste" checked={!asiste} onChange={()=>setAsiste(false)} /> No podré asistir</label>
-      </div></fieldset>
-      {asiste && guest && guest.asientos>1 && <label>Personas que asistirán<input type="number" required min="1" max={guest.asientos} value={cupos} onChange={e=>setCupos(e.target.value)} /></label>}
-      <button type="submit" className="button button--color-default">Responder por WhatsApp</button>
-      <small>{telefono ? 'Envía el mensaje para entregar tu respuesta.' : 'Selecciona el chat de quien te invitó y envía tu respuesta.'}</small>
-    </form>
-  </div></section>
+
+  return (
+    <section className="section section--tall-card confirmation">
+      <InvitationCard title="Confirma tu asistencia">
+        {evento.fechaLimite && (
+          <p className="confirmation__deadline">
+            Por favor, responde antes del <strong>{evento.fechaLimite}.</strong>
+          </p>
+        )}
+        <form className="confirmation__form" onSubmit={enviar}>
+          <label className="confirmation__field">
+            Tu nombre
+            <input
+              name="nombre" required maxLength={100} autoComplete="name" value={nombre}
+              onChange={e => { e.target.setCustomValidity(''); setNombre(e.target.value) }}
+            />
+          </label>
+
+          <fieldset>
+            <legend>¿Podrás acompañarnos?</legend>
+            <div className="confirmation__choices">
+              <label>
+                <input type="radio" name="asiste" checked={asiste} onChange={() => setAsiste(true)} />
+                Sí, asistiré
+              </label>
+              <label>
+                <input type="radio" name="asiste" checked={!asiste} onChange={() => setAsiste(false)} />
+                No podré asistir
+              </label>
+            </div>
+          </fieldset>
+
+          {asiste && maxCupos > 1 && (
+            <div className="confirmation__field">
+              <div className="confirmation__capacity">
+                <label htmlFor="cupos">Personas que asistirán</label>
+                <span id="limite-cupos">Máximo {maxCupos}</span>
+              </div>
+              <div className="confirmation__counter">
+                <button type="button" aria-label="Quitar una persona" disabled={Number(cupos) <= 1}
+                  onClick={() => ajustarCupos(-1)}>−</button>
+                <input
+                  id="cupos" type="number" inputMode="numeric" required min="1" max={maxCupos}
+                  aria-describedby="limite-cupos" value={cupos} onChange={e => setCupos(e.target.value)}
+                />
+                <button type="button" aria-label="Agregar una persona" disabled={Number(cupos) >= maxCupos}
+                  onClick={() => ajustarCupos(1)}>+</button>
+              </div>
+            </div>
+          )}
+
+          <button type="submit" className="confirmation__submit">Responder por WhatsApp</button>
+          <small>
+            {telefono ? 'Envía el mensaje para entregar tu respuesta.' : 'Selecciona el chat de quien te invitó y envía tu respuesta.'}
+          </small>
+        </form>
+      </InvitationCard>
+    </section>
+  )
 }

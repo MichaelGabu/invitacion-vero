@@ -1,0 +1,70 @@
+.invitation-card {
+  --sky-image: url('../../assets/images/cielo.webp');
+  --sky-shade: radial-gradient(ellipse 70% 100% at 50% 55%, #422550 20%, #32184ccf 61%, #32193a44);
+  position: relative;
+  z-index: 4; /* Los faroles en movimiento pasan detrás del marco. */
+  padding: clamp(40px, 11vw, 58px) var(--card-panel) clamp(44px, 12vw, 60px);
+  color: var(--vero-parchment);
+  border: 1px solid #bb9150;
+  border-radius: var(--vero-radius-card);
+  outline: 1px solid #f8d58a9c;
+  outline-offset: -7px;
+  background: var(--sky-shade), var(--vero-night) var(--sky-image) center 12% / cover;
+  box-shadow: 0 8px 20px #48294d30, 0 2px 4px #48294d15;
+}
+
+.section.section--tall-card {
+  padding-block: 18px var(--card-space);
+  container-type: inline-size;
+}
+
+.section--tall-card .invitation-card {
+  /* Conserva la proporción del cielo en la cabecera aunque el contenido crezca. */
+  --sky-height: calc(min(100cqi, var(--container-width)) * 570 / 800);
+  background:
+    var(--sky-shade),
+    linear-gradient(transparent 30%, #351d49 96%) top / 100% var(--sky-height) no-repeat,
+    #351d49 var(--sky-image) top / 100% auto no-repeat;
+}
+
+.invitation-card::before,
+.invitation-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #48294d22);
+}
+
+.invitation-card::before {
+  top: -14px;
+  right: -12px;
+  width: min(36%, 184px);
+  aspect-ratio: 1.5;
+  background-image: url('../../assets/glicinas.webp');
+}
+
+.invitation-card::after {
+  bottom: -14px;
+  left: -12px;
+  width: min(29%, 150px);
+  aspect-ratio: 1.46;
+  transform: scaleX(-1);
+  background-image: url('../../assets/ramo-rosas-doradas.webp');
+}
+
+.invitation-card .invitation-card__title {
+  margin: 0;
+  font: 400 var(--invitation-title-size, clamp(2rem, 11vw, 3.5rem))/1.1 var(--vero-font-name);
+  color: #ffe6aa;
+  text-shadow: 0 2px 6px #27163f80;
+}
+
+.invitation-card__title::after {
+  display: block;
+  content: '';
+  width: min(50%, 12rem);
+  height: 1px;
+  margin: 12px auto 16px;
+  background: linear-gradient(90deg, transparent, #ce9c56 33%, #ffe9b0, #ce9c56 67%, transparent);
+}

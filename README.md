@@ -37,7 +37,8 @@ Edite public/evento.js para personalizar el contenido y vuelva a compilar. En un
 
 - fechaISO lleva fecha, hora y zona horaria, por ejemplo 2030-08-24T18:00:00-05:00. El calendario muestra el día local escrito y el contador usa el instante exacto. Los campos en blanco se muestran como pendientes.
 - lugar, direccion y mapa controlan la ubicación. La dirección permite buscar en Google Maps si no se especifica un enlace.
-- oracion, familia, ellas, ellos, itinerario y fechaLimite personalizan los textos. El programa incluido es una propuesta editable.
+- oracion, familia, itinerario y fechaLimite personalizan los textos. El programa incluido es una propuesta editable.
+- `vestuario` indica el estilo general. `ellas` y `ellos` describen el vestido y el traje. En `coloresReservados`, cada muestra lleva un `nombre` y un `color` hexadecimal. Usa `[]` para ocultar la paleta.
 - fotos admite dos rutas, en orden. canciones admite hasta cuatro rutas de audio por índice. Para archivos propios, ubíquelos en public y escriba una ruta relativa a la entrada (por ejemplo, fotos/vero.webp). La copia portátil incluye las ilustraciones y melodías predeterminadas. Los medios personalizados por URL o ruta deben seguir disponibles.
 - Configure en `whatsapp` el número con indicativo internacional que recibirá todas las confirmaciones. Sin un número definido, el invitado selecciona el chat al enviar el mensaje.
 

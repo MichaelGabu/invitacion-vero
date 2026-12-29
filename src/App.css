@@ -26,7 +26,7 @@ h1,h2,h3,h4 { font-weight: 600; }
 .section h2, .section h3 { color: var(--vero-plum); }
 .date__row { width: 100%; }
 .date__year, .date__month { text-transform: capitalize; }
-.date h2, .confirmation h2 { margin-bottom: .4rem; }
+.date h2 { margin-bottom: .4rem; }
 .section p:last-child { margin-bottom: 0; }
 .photo__image { aspect-ratio: 4/3; }
 .photo__flowers { width: 45%; left: auto; right: 0; translate: 5% 0; }
@@ -41,15 +41,6 @@ h1,h2,h3,h4 { font-weight: 600; }
 .location__container { z-index:1; }
 .location__address:empty, .itinerary__item-time:empty { display:none; }
 .sol { color: #9b7234; justify-self: center; }
-.confirmation form { width:min(100%,380px); margin: 1.25rem auto 0; display:grid; gap: 14px; text-align:left; }
-.confirmation label, legend { font-weight: 600; font-size: .94rem; }
-.confirmation form > label { display:grid; gap:6px; }
-.confirmation form input:not([type=radio]) { border: 1px solid #916fa0; padding:10px 12px; min-height:46px; width:100%; border-radius:12px; font:inherit; color:var(--vero-ink); background:var(--vero-paper); }
-.confirmation fieldset { border: 0; }
-.opciones { display:flex; flex-wrap:wrap; gap: 6px 14px; }
-.opciones label { min-height:44px; display:inline-flex; align-items:center; gap:7px; cursor:pointer; }
-.opciones input { accent-color:var(--vero-plum); }
-.confirmation small { color:var(--vero-muted); font-size:.875rem; }
 .guardar-invitacion { text-align: center; padding: 12px 16px 0; }
 .guardar-invitacion__ayuda { max-width: 34ch; margin: 1rem auto 0; text-align: left; }
 .guardar-invitacion__ayuda ol { padding-inline-start: 1.5em; }
@@ -146,12 +137,6 @@ body::before {
 .location__title { font:650 .72rem/1.5 var(--vero-font-body); text-transform:uppercase; letter-spacing:.17em; }
 .location__subtitle { font-size:clamp(2rem,8vw,3.25rem); color:var(--vero-night); line-height:1.05; }
 .location__address { font-size:.94rem; color:var(--vero-muted); }
-.dresscode { padding-block:24px 40px; }
-.dresscode__container { gap:18px; }
-.dresscode__row { gap:0; align-items:stretch; background:linear-gradient(125deg,#f8f0f9,#fdf6eb); border-block:1px solid #d5c0c5; padding:18px 7px; }
-.dresscode__item { gap:7px; padding-inline:7px; }
-.dresscode__separator { align-self:stretch; height:auto; }
-.dresscode__text { font-size:.9rem; line-height:1.45; }
 .itinerary { background:linear-gradient(180deg,transparent,#efe4ef88 25%,#f8eee9 90%,transparent); padding-block:30px; }
 .itinerary__container { gap:17px; }
 .itinerary__list { gap:15px; }
@@ -167,15 +152,6 @@ body::before {
 .itinerary__item-title { font-size:1.6rem; }
 .itinerary__item-time { color:#714778; font:650 .82rem/1.4 var(--vero-font-body); }
 .itinerary__item-description { max-width:36ch; width:auto; font-size:.91rem; line-height:1.45; color:var(--vero-muted); }
-.footer { padding-block:32px; }
-.confirmation { padding-block:12px 22px; }
-.confirmation__container {
-  padding:27px clamp(14px,5vw,30px); background:radial-gradient(ellipse at 0 0,#e8d5eb,transparent 66%),#fbf4ed;
-  border:1px solid #bea3bd; border-radius:20px; box-shadow:0 8px 20px #321c3e18; gap:12px;
-}
-.confirmation form { margin-top:4px; }
-.confirmation h2 { font-size:clamp(2rem,7vw,2.8rem); }
-.confirmation p { margin:0; }
 @media(max-width:360px) {
   .location .location__container { width:calc(100% - 28px) !important; }
   .timer__countdown { gap:3px; }
@@ -339,7 +315,7 @@ body::before {
 .date__time--entrance .date__time-label::after { transform:scaleX(-1); }
 .date__time--entrance .date__time-value { font-size:clamp(2.1rem, 8.5vw, 2.6rem); text-shadow:0 0 14px #f8d58a55; }
 /* Ningún dato esencial queda invisible al llegar con un scroll rápido. */
-.invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator,.location__content,.location__actions,.dresscode__title,.dresscode__separator,.dresscode__item) {
+.invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator,.location__content,.location__actions) {
   opacity:1 !important; transform:none !important; translate:none !important; scale:1 !important; filter:none !important;
 }
 .divider--ornament { height:28px; margin-block:calc(var(--section-gap) / 2); align-items:center; }
@@ -358,7 +334,7 @@ body::before {
 .parents__ornament { width:2.7rem; margin:0 auto; }
 .divider[class*="flower"] { height:clamp(116px, 30vw, 154px); margin-block:var(--section-gap); }
 .timer { padding-block:var(--card-space); }
-.timer .timer__title,.dresscode__title,.confirmation h2 { font-size:var(--card-heading); line-height:1.12; margin:0; }
+.timer .timer__title { font-size:var(--card-heading); line-height:1.12; margin:0; }
 .timer__container { gap:16px; }
 .timer__countdown { width:100%; gap:clamp(3px, 1.8vw, 12px); }
 .timer__countdown-item { min-width:0; flex:1 1 0; gap:6px; }
@@ -374,27 +350,6 @@ body::before {
 .location__content { gap:8px; }
 .location__subtitle { font-size:var(--card-heading); line-height:1.14; text-wrap:balance; }
 .location__address { font-size:var(--card-body); line-height:1.5; }
-.dresscode { padding-block:18px var(--card-space); }
-.dresscode__container { gap:16px; }
-.dresscode__row { display:grid; grid-template-columns:minmax(0, 1fr) 1px minmax(0, 1fr); gap:clamp(9px, 2vw, 16px); border:1px solid #d5c0c5; border-radius:16px; padding:var(--card-panel) clamp(12px,3vw,20px); }
-.dresscode__item { min-width:0; padding:0; gap:8px; }
-.dresscode__subtitle { font-size:var(--card-subheading); }
-.dresscode__text { font-size:var(--card-body); line-height:1.5; }
-.dresscode__separator { width:1px; height:auto; background:#cdb6cf; }
-.footer { padding-block:12px var(--card-space); }
-.footer__container { gap:24px; }
-.footer__rainenvelopes { gap:8px; }
-.footer__rainenvelopes-texture { width:min(100%, 9rem); }
-.footer__rainenvelopes-text { font-size:var(--card-subheading); color:var(--vero-plum); }
-.footer__rainenvelopes-icon-icon { width:2.75rem; }
-.footer__prayer { padding-top:0; }
-.footer__prayer p { font-size:var(--card-body); line-height:1.6; }
-.confirmation { padding-block:8px var(--card-space); }
-.confirmation__container { padding:var(--card-panel); gap:14px; }
-.confirmation__container p { max-width:34ch; font-size:var(--card-body); line-height:1.5; }
-.confirmation form { gap:14px; }
-.confirmation form input:not([type=radio]) { min-height:48px; font-size:1rem; }
-.confirmation form .button { width:100%; }
 .invitation .button { min-height:48px; max-width:100%; padding:12px 20px; border-radius:12px; font-size:.96rem; }
 .location__actions .button,.guardar-invitacion .button { background:var(--vero-paper); color:var(--vero-plum); border-color:#ae92ba; }
 .guardar-invitacion { padding:0 var(--card-gutter) 8px; }
@@ -403,8 +358,6 @@ body::before {
   .invitation { --card-gutter:16px; --card-panel:14px; }
   .date__container { padding-inline:10px; }
   .date__row { gap:2px; }
-  .dresscode__row { grid-template-columns:1fr; gap:16px; }
-  .dresscode__separator { width:100%; height:1px; }
   .timer__countdown-item > span { font-size:.64rem; }
 }
 @media(max-width:480px) {

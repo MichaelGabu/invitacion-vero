@@ -1,28 +1,15 @@
-import './footer.css';
-import Icon from '../Icons'
-import Texture from '../../assets/images/stain-dress-code.webp';
+import InvitationCard from '../InvitationCard'
+import './footer.css'
 
-const Footer = () => {
-    return (
-        <footer className="section footer">
-            <div className="section__container footer__container">
-                <div className="footer__rainenvelopes">
-                    <img src={ Texture } alt="" loading="lazy" className="footer__rainenvelopes-texture" />
-
-                    <div className="footer__rainenvelopes-icon">
-                        <Icon name="envelope-simple-open" className="footer__rainenvelopes-icon-icon" />
-                    </div>
-                    
-                    <span className="footer__rainenvelopes-text">Lluvia de sobres</span>
-                </div>
-
-                <div className="footer__prayer">
-                    <p>“Las mejores cosas de la vida merecen ser compartidas.</p>
-                    <p>Gracias por celebrar conmigo”.</p>
-                </div>
-            </div>
-        </footer>
-    );
-};
-
-export default Footer;
+export default function Footer() {
+  return (
+    <footer className="section footer">
+      <InvitationCard title="Lluvia de sobres">
+        <p className="footer__message">
+          “Las mejores cosas de la vida merecen ser compartidas.{' '}
+          <span>Gracias por celebrar conmigo”.</span>
+        </p>
+      </InvitationCard>
+    </footer>
+  )
+}
