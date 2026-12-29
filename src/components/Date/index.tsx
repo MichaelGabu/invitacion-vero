@@ -133,7 +133,7 @@ const DateComponent: React.FC<DateProps> = ({ date }) => {
                 )}
                 {presentacion?.hora && (
                     <p className="date__time date__time--entrance">
-                        <span className="date__time-label">{presentacion.titulo}</span>
+                        <span className="date__time-label">Entrada de Vero</span>
                         <span className="date__time-value">{presentacion.hora}</span>
                     </p>
                 )}

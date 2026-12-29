@@ -24,7 +24,7 @@ export default function DressCode() {
 
         {coloresReservados.length > 0 && (
           <div className="dresscode__palette">
-            <h3>Colores reservados para Vero</h3>
+            <h3>Colores reservados</h3>
             <ul>
               {coloresReservados.map(({ nombre, color }) => (
                 <li key={nombre}>
