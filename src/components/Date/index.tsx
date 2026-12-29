@@ -125,10 +125,18 @@ const DateComponent: React.FC<DateProps> = ({ date }) => {
                         <span>{d.getFullYear()}</span>
                     </div>
                 </div>
-                {evento.hora && <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px 24px', width: '100%'}}>
-                    <p className="date__time" style={{flexDirection: 'column', alignItems: 'center', gap: 5}}><span className="date__time-label">Llegada de invitados</span><time dateTime={date}>{evento.hora}</time></p>
-                    {entrada && <p className="date__time" style={{flexDirection: 'column', alignItems: 'center', gap: 5}}><span className="date__time-label">Entrada de Vero</span><span style={{font: '600 clamp(1.55rem, 6vw, 1.8rem)/1.1 var(--vero-font-title)'}}>{entrada.hora}</span></p>}
-                </div>}
+                {evento.hora && (
+                    <p className="date__time">
+                        <span className="date__time-label">Llegada de invitados</span>
+                        <time className="date__time-value" dateTime={date}>{evento.hora}</time>
+                    </p>
+                )}
+                {entrada?.hora && (
+                    <p className="date__time date__time--entrance">
+                        <span className="date__time-label">{entrada.titulo}</span>
+                        <span className="date__time-value">{entrada.hora}</span>
+                    </p>
+                )}
             </div>
         </section>
     );

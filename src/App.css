@@ -96,9 +96,6 @@ body::before {
 .date__box--d { flex:1.45 1 0; padding:10px 0 13px; background:linear-gradient(150deg,#644484,#392152); color:var(--vero-parchment); box-shadow:inset 0 0 0 1px #b69869,0 5px 12px #3c214448; }
 .date__box--d .date__box-date { font-size:clamp(2.6rem,10vw,3.25rem); line-height:1; }
 .date__box--d .date__box-day { font-size:.85rem; }
-.date__time { display:flex; justify-content:center; align-items:baseline; gap:.55rem; margin:0; color:var(--vero-plum); }
-.date__time-label { font:600 .72rem/1.4 var(--vero-font-body); letter-spacing:.13em; text-transform:uppercase; color:var(--vero-muted); }
-.date__time time { font:600 1.7rem/1.1 var(--vero-font-title); }
 .date__box-date-highlight { display:none; }
 .prayer { padding-top:16px; padding-bottom:22px; }
 .prayer__text { margin:auto; max-width:30ch; font-size:1.65rem; line-height:1.35; }
@@ -327,9 +324,20 @@ body::before {
 .date__box--d { flex:1.5 1 0; background:linear-gradient(145deg,#fff0b8,#e7b969); color:#38204e; border-radius:32px 32px 5px 5px; box-shadow:inset 0 0 0 1px #f9e9b7,0 3px 14px #ecbd695c; }
 .date__box--d .date__box-date { font-size:clamp(2.35rem, 10vw, 3.25rem); }
 .date__box--d .date__box-day { font-size:clamp(.72rem, 2.8vw, .86rem); }
-.date__time { color:#ffedbc; gap:9px; }
-.date__time-label { color:#e6cdeb; }
-.date__time time { font-size:clamp(1.55rem, 6vw, 1.8rem); }
+.date__time { display:flex; flex-direction:column; align-items:center; gap:4px; margin:0; text-align:center; }
+.date__time-label { font:600 .72rem/1.4 var(--vero-font-body); letter-spacing:.13em; text-transform:uppercase; color:#e6cdeb; }
+.date__time-value { font:600 clamp(1.55rem, 6vw, 1.8rem)/1.1 var(--vero-font-title); }
+.date__time--entrance { width:min(100%, 20rem); color:#ffedbc; }
+.date__time--entrance .date__time-label {
+  display:flex; align-items:center; gap:12px; width:100%;
+  color:var(--vero-gold); font-size:.82rem; font-weight:700; letter-spacing:.16em;
+}
+.date__time--entrance .date__time-label::before,
+.date__time--entrance .date__time-label::after {
+  content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, currentColor);
+}
+.date__time--entrance .date__time-label::after { transform:scaleX(-1); }
+.date__time--entrance .date__time-value { font-size:clamp(2.1rem, 8.5vw, 2.6rem); text-shadow:0 0 14px #f8d58a55; }
 /* Ningún dato esencial queda invisible al llegar con un scroll rápido. */
 .invitation :is(.date__box,.date__month,.date__year,.parents__title,.parents__item-name,.parents__ornament,.timer__title,.timer__countdown-item,.timer__countdown-separator,.location__content,.location__actions,.dresscode__title,.dresscode__separator,.dresscode__item) {
   opacity:1 !important; transform:none !important; translate:none !important; scale:1 !important; filter:none !important;
