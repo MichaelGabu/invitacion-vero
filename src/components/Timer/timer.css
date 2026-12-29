@@ -1,39 +1,48 @@
-.timer__container {
-  position: relative;
-  display: grid;
-  gap: var(--space-md, 1rem);
+.timer .invitation-card {
+  padding-bottom: clamp(48px, 17cqi, 88px);
 }
-.timer__title {
-  font-size: var(--h4-font-size);
-  font-weight: 500;
-  margin: 0;
+
+.timer p {
+  margin: 0 auto 16px;
+  font-size: var(--card-body);
+  text-wrap: balance;
 }
+
 .timer__countdown {
-  display: flex;
-  gap: var(--space-sm, 0.5rem);
-  justify-content: center;
-  align-items: center;
-}
-.timer__countdown-item {
   display: grid;
-  gap: var(--space-sm, 0.5rem);
-  flex: 0 1 3.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 28rem;
+  margin-inline: auto;
 }
-.timer__countdown-item > strong {
-  font-size: var(--h0-font-size);
-  font-weight: 700;
-  line-height: 1;
-  display: block;
-  width: 100%;
+
+.timer__unit {
+  display: grid;
+  gap: 8px;
+  font-size: clamp(.6875rem, 3.3cqi, .875rem);
+  font-weight: 500;
 }
-.timer__countdown-item > span {
-  font-size: var(--body-font-size);
-  font-weight: 400;
-  display: block;
-  width: 100%;
+
+.timer__unit + .timer__unit {
+  background: linear-gradient(transparent, #edca85, transparent) left / 1px 100% no-repeat;
 }
-.timer__countdown-separator {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1;
+
+.timer__unit strong {
+  font: 600 clamp(2.25rem, 12cqi, 3.5rem)/1 var(--vero-font-title);
+  font-variant-numeric: tabular-nums;
+  color: #ffe6aa;
+}
+
+@container (width < 310px) {
+  .timer__countdown {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 20px;
+  }
+
+  .timer__unit {
+    font-size: .8125rem;
+  }
+
+  .timer__unit:nth-child(3) {
+    background: none;
+  }
 }
