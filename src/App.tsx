@@ -21,7 +21,7 @@ import { evento, getGuest, invitadoDeMuestra } from './invitacion'
 import type { Guest } from './invitacion'
 import torre from './assets/images/torre.webp'
 import lago from './assets/images/faroles.webp'
-import cancionDeVero from './assets/audio/i-see-the-light.mp3'
+import cancionDeVero from './assets/audio/kingdom-dance.mp3'
 import './App.css'
 
 const mostrarItinerario = false
