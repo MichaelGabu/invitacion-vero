@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { createScope, utils, animate, onScroll, type Scope } from '../../lib/anime.esm.min.js';
 import './location.css';
 import Button from '../Button';
-import hacienda from '../../assets/images/hacienda.webp';
+import jardinDeLaTorre from '../../assets/images/jardin-de-la-torre.webp';
 
 const Location = () => {
     const root = useRef<HTMLDivElement>(null);
@@ -32,7 +32,7 @@ const Location = () => {
     return (
         <section className="section location" ref={root}>
             <figure className="location__bg">
-                <img className="location__bg-image" src={hacienda} alt="" />
+                <img className="location__bg-image" src={jardinDeLaTorre} alt="Ilustración del jardín de la torre entre glicinas y faroles" loading="lazy" />
             </figure>
             <div className="section__container location__container">
                 <div className="location__content">
